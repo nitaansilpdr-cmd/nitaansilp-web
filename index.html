@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>นิทานศิลป์ (สุขสอน) - หน้าแรก</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Google Fonts: Prompt -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+  <!-- ชุดโค้ดกำหนดสีเขียวโอลีฟและสีพาสเทล -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              DEFAULT: '#657E1A',
+              dark: '#4f6314',
+              light: '#88a623',
+            },
+            pastel: {
+              green: '#EFF5D5',
+              cream: '#FAFCF3',
+              dark: '#2D3715',
+            }
+          },
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #FAFCF3;
+      color: #334155;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #EFF5D5;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #657E1A;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-lime-200 selection:text-lime-900">
+
+  <!-- 1. แถบข้อมูลติดต่อด้านบนสุด (Top Contact Bar) -->
+  <div class="bg-olive text-white text-xs md:text-sm py-2 px-4 md:px-8 flex flex-wrap justify-between items-center shadow-inner z-50">
+    <div class="flex items-center space-x-3">
+      <a href="mailto:nitaansilpdr@gmail.com" class="flex items-center space-x-2 hover:underline">
+        <i class="fa-regular fa-envelope"></i>
+        <span>nitaansilpdr@gmail.com</span>
+      </a>
+      <span class="hidden sm:inline opacity-60">|</span>
+      <span class="hidden sm:inline-flex items-center space-x-1 text-lime-100">
+        <i class="fa-solid fa-phone-flip text-xs"></i>
+        <span>065-096-6364</span>
+      </span>
+    </div>
+    <button type="button" onclick="openAdminPortal()" class="bg-slate-900/90 hover:bg-slate-950 text-amber-300 px-3 py-1 rounded-lg text-xs font-bold transition shadow-sm flex items-center space-x-1">
+      <i class="fa-solid fa-user-shield"></i>
+      <span>แอดมิน</span>
+    </button>
+  </div>
+
+  <!-- 2. แถบเมนูนำทางหลัก (Navbar) -->
+  <header class="bg-pastel-green/95 backdrop-blur-md px-4 md:px-8 py-3 sticky top-0 z-40 shadow-sm transition-all border-b border-lime-200/50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+      <!-- โลโก้และชื่อศูนย์: นิทานศิลป์ (สุขสอน) -->
+      <a href="index.html" class="flex items-center space-x-3 group">
+        <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white p-1 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+          <img src="C:\Users\krits\Downloads\โลโก้นิานศิลป์.jpg" onerror="this.onerror=null; this.src='images/logo.png';" alt="โลโก้นิทานศิลป์ (สุขสอน)" class="w-full h-full object-contain">
+        </div>
+        <div>
+          <span class="text-lg md:text-xl font-bold text-pastel-dark leading-tight block">นิทานศิลป์</span>
+          <span class="text-xs md:text-sm font-semibold text-olive tracking-wider block">(สุขสอน)</span>
+        </div>
+      </a>
+
+      <!-- เมนู Desktop -->
+      <nav class="hidden lg:flex items-center space-x-6 text-slate-700 font-medium text-sm md:text-base">
+        <a href="#page-home" onclick="navigateTo('home', event)" id="nav-home" class="text-olive font-bold border-b-2 border-olive pb-0.5">หน้าแรก</a>
+        <a href="#page-services" onclick="navigateTo('services', event)" id="nav-services" class="hover:text-olive transition hover:scale-105">บริการของเรา</a>
+        <a href="#page-about" onclick="navigateTo('about', event)" id="nav-about" class="hover:text-olive transition hover:scale-105">เกี่ยวกับเรา</a>
+        <a href="#page-assessment" onclick="navigateTo('assessment', event)" id="nav-assessment" class="hover:text-olive transition hover:scale-105">ประเมินพัฒนาการ</a>
+        <a href="#page-contact" onclick="navigateTo('contact', event)" id="nav-contact" class="hover:text-olive transition hover:scale-105">ติดต่อเรา</a>
+      </nav>
+
+      <!-- ปุ่มฟังก์ชันขวามือ -->
+      <div class="flex items-center space-x-2 md:space-x-3">
+        <a href="https://www.facebook.com/nitaansilpdr?locale=th_TH" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition shadow-sm" title="ทักแชท Facebook">
+          <i class="fa-brands fa-facebook-messenger text-base"></i>
+          <span class="hidden md:inline">ทักแชท</span>
+        </a>
+
+        <!-- ปุ่มเข้าสู่ระบบ -->
+        <button type="button" onclick="toggleAuthModal()" id="userBtn" class="p-2 md:px-4 md:py-2 bg-white hover:bg-lime-50 rounded-full text-slate-700 hover:text-olive font-medium text-sm shadow-sm transition flex items-center space-x-2 border border-slate-100">
+          <i class="fa-regular fa-user text-base"></i>
+          <span class="hidden md:inline" id="userBtnText">เข้าสู่ระบบ</span>
+        </button>
+
+        <!-- ปุ่มนัดหมายด่วน -->
+        <a href="#page-appointment" onclick="navigateTo('appointment', event)" class="hidden sm:flex items-center space-x-2 bg-olive hover:bg-olive-dark text-white px-4 py-2 rounded-xl text-sm font-medium transition shadow-md hover:shadow-lg active:scale-95">
+          <span>จองคิว / นัดหมาย</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+
+        <!-- ปุ่มเมนูสำหรับมือถือ -->
+        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 text-slate-700 hover:text-olive text-xl focus:outline-none" aria-label="เปิดปิดเมนู">
+          <i class="fa-solid fa-bars" id="mobileMenuIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- เมนูดรอปดาวน์สำหรับมือถือ -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white/95 border-t border-slate-100 mt-3 rounded-2xl p-4 shadow-xl space-y-3 font-medium text-slate-700">
+      <a href="#page-home" onclick="navigateTo('home', event)" class="block py-2 px-3 bg-pastel-green rounded-lg text-olive font-semibold">หน้าแรก</a>
+      <a href="#page-services" onclick="navigateTo('services', event)" class="block py-2 px-3 hover:bg-pastel-green rounded-lg">บริการของเรา</a>
+      <a href="#page-about" onclick="navigateTo('about', event)" class="block py-2 px-3 hover:bg-pastel-green rounded-lg">เกี่ยวกับเรา</a>
+      <a href="#page-assessment" onclick="navigateTo('assessment', event)" class="block py-2 px-3 hover:bg-pastel-green rounded-lg">ประเมินพัฒนาการ</a>
+      <a href="#page-contact" onclick="navigateTo('contact', event)" class="block py-2 px-3 hover:bg-pastel-green rounded-lg">ติดต่อเรา</a>
+      <button type="button" onclick="openAdminPortal(); toggleMobileMenu();" class="w-full text-left py-2 px-3 bg-slate-800 text-amber-300 rounded-lg text-sm font-bold">
+        <i class="fa-solid fa-user-shield mr-1"></i> สำหรับคุณครู / แอดมิน
+      </button>
+      <a href="#page-appointment" onclick="navigateTo('appointment', event)" class="block py-2.5 px-3 bg-olive text-white text-center rounded-xl font-semibold shadow">
+        จองคิว / นัดหมาย <i class="fa-solid fa-calendar-check ml-1"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- หน้าหลัก (Home Page View) -->
+  <div id="page-home" class="page-view">
+  <!-- 3. ส่วนแบนเนอร์หลัก (Hero Section) -->
+  <section class="bg-pastel-green/50 py-10 md:py-16 px-4 md:px-8 relative overflow-hidden">
+    <div class="absolute -top-10 -left-10 w-40 h-40 bg-lime-200/40 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-60 h-60 bg-amber-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center relative z-10">
+
+      <!-- ภาพถ่ายกิจกรรมเด็ก -->
+      <div class="relative rounded-3xl overflow-hidden shadow-2xl h-80 sm:h-96 lg:h-[480px] group border-4 border-white">
+        <img src="images/unnamed (2).webp" onerror="this.onerror=null; this.src='https://placehold.co/800x600/EFF5D5/657E1A?text=Nitaan+Silp';" alt="เด็กยิ้มร่าเริงในสวน" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6 text-white">
+          <span class="bg-white/20 backdrop-blur-md text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block border border-white/30">
+            Art & Child Development
+          </span>
+          <p class="text-sm sm:text-base font-light opacity-90">สร้างความสุข เติบโตอย่างมั่นใจ ด้วยการบูรณาการ</p>
+        </div>
+      </div>
+
+      <!-- ข้อความเปิดตัวหน้าแรก -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl flex flex-col justify-between min-h-[420px] lg:min-h-[480px] relative border border-lime-100">
+        <div>
+          <!-- 3 สัญลักษณ์ขนาดกำลังพอดี -->
+          <div class="flex items-center space-x-5 md:space-x-6 mb-4">
+            <div class="text-3xl md:text-5xl text-lime-600 hover:scale-110 transition duration-300 drop-shadow-sm cursor-pointer" title="ต้นกล้าแห่งการเรียนรู้">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div class="text-3xl md:text-5xl text-rose-400 hover:scale-110 transition duration-300 drop-shadow-sm cursor-pointer" title="ความรักและความสุข">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <div class="flex items-end text-4xl md:text-5xl text-sky-500 hover:scale-110 transition duration-300 space-x-1.5 drop-shadow-sm cursor-pointer" title="ครอบครัวอบอุ่น">
+              <i class="fa-solid fa-person"></i>
+              <i class="fa-solid fa-child text-2xl md:text-3xl mb-0.5 text-sky-400"></i>
+              <i class="fa-solid fa-person-dress"></i>
+            </div>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 leading-tight mb-4">
+            นิทานศิลป์ <span class="text-olive block sm:inline">(สุขสอน)</span>
+          </h1>
+
+          <p class="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed mb-8 font-light">
+            พื้นที่บูรณาการกระบวนการเรียนรู้ ทักษะชีวิตและการเติบโตภายใน กลุ่มการศึกษาทางเลือกเพื่อพัฒนาและเสริมสร้าง ผ่านกิจกรรมและการลงมือทำค้นหาศักยภาพ ความหมายและคุณค่าของชีวิต
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+          <a href="#page-appointment" onclick="navigateTo('appointment', event)" class="inline-flex items-center space-x-3 bg-olive hover:bg-olive-dark text-white px-6 py-3.5 rounded-2xl font-medium shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+            <span>ปรึกษาคุณครูผู้เชี่ยวชาญ</span>
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+          </a>
+
+          <a href="#page-about" onclick="navigateTo('about', event)" class="text-slate-500 hover:text-olive text-sm font-medium flex items-center space-x-1">
+            <span>รู้จักนิทานศิลป์เพิ่มเติม</span>
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ส่วนบอร์ดข่าวสารและภาพกิจกรรม -->
+  <section class="py-16 px-4 md:px-8 bg-pastel-green/20 border-t border-lime-100">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-olive font-semibold text-xs md:text-sm uppercase tracking-widest bg-white px-3.5 py-1 rounded-full shadow-sm">
+          Notice Board & Gallery
+        </span>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800 mt-2">
+          ข่าวสารและบรรยากาศกิจกรรม
+        </h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-2">
+          ป้ายประชาสัมพันธ์กิจกรรมและภาพความประทับใจของเด็ก ๆ นิทานศิลป์ (สุขสอน)
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- ฝั่งซ้าย: ข่าวเด่น 3 ภาพ -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-lime-100 shadow-sm space-y-5">
+          <div>
+            <div class="flex items-center space-x-2 mb-2">
+              <span class="bg-olive text-white text-[11px] font-bold px-3 py-1 rounded-full">กิจกรรมเด่น</span>
+              <span class="text-xs text-slate-400"><i class="fa-regular fa-calendar text-olive mr-1"></i> กุมภาพันธ์ 2026</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mb-2">
+              ภาพบรรยากาศ: กิจกรรมนิทานศิลป์
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              ภาพความสนุกสนานของเด็ก ๆ
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="h-60 sm:h-72 w-full rounded-2xl overflow-hidden shadow-sm">
+              <img src="images/ตลาดเด็กๆ1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x450/EFF5D5/657E1A?text=Activity+1';" alt="ภาพกิจกรรม 1" class="w-full h-full object-cover">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="h-36 sm:h-44 rounded-xl overflow-hidden shadow-sm">
+                <img src="images/นครนายก.jpg" onerror="this.onerror=null; this.src='https://placehold.co/500x350/EFF5D5/657E1A?text=Activity+2';" alt="ภาพกิจกรรม 2" class="w-full h-full object-cover">
+              </div>
+              <div class="h-36 sm:h-44 rounded-xl overflow-hidden shadow-sm">
+                <img src="images/นำเสนอการเรียนรู้.jpg" onerror="this.onerror=null; this.src='https://placehold.co/500x350/EFF5D5/657E1A?text=Activity+3';" alt="ภาพกิจกรรม 3" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ฝั่งขวา: บอร์ดประกาศ 2 ข่าว -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <!-- บอร์ดประกาศข่าวที่ 1 -->
+          <div class="bg-white p-6 rounded-3xl border border-lime-100 shadow-sm space-y-4">
+            <div class="h-64 w-full rounded-2xl overflow-hidden shadow-sm bg-slate-100 flex items-center justify-center p-1">
+              <img src="images/ทดลองเรียนเด็กเล็ก.png" onerror="this.onerror=null; this.src='https://placehold.co/600x400/EFF5D5/657E1A?text=Announcement+1';" alt="ภาพข่าวประชาสัมพันธ์ 1" class="w-full h-full object-contain">
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-rose-500 bg-rose-50 px-2.5 py-1 rounded-full">ประชาสัมพันธ์</span>
+              <h4 class="font-bold text-slate-800 text-base mt-2 mb-1">
+                เปิดรับสมัคร: ตั้งแต่วันนี้ - 31 มกราคม 2570
+              </h4>
+              <p class="text-slate-500 text-xs leading-relaxed mb-2">
+                สมัครภายในวันที่ทดลองเรียน รับส่วนลด 30% ในเทอมแรก
+              </p>
+              <span class="text-[11px] text-olive font-semibold"><i class="fa-regular fa-clock mr-1"></i> เริ่มกิจกรรม: เร็ว ๆ นี้</span>
+            </div>
+          </div>
+
+          <!-- บอร์ดประกาศข่าวที่ 2 -->
+          <div class="bg-white p-6 rounded-3xl border border-lime-100 shadow-sm space-y-4">
+            <div class="h-48 w-full rounded-2xl overflow-hidden shadow-sm bg-slate-50 flex items-center justify-center p-4 border border-slate-100">
+              <img src="images/ผิด.png" onerror="this.onerror=null; this.src='https://placehold.co/600x300/FAFCF3/657E1A?text=Holiday+Notice';" alt="ภาพข่าวประชาสัมพันธ์ 2" class="max-h-full max-w-full object-contain">
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">แจ้งวันหยุดทำการ</span>
+              <h4 class="font-bold text-slate-800 text-base mt-2 mb-1">
+                วันหยุด
+              </h4>
+              <p class="text-slate-500 text-xs leading-relaxed mb-2">
+                16 ธันวาคม 2569
+              </p>
+              <span class="text-[11px] text-slate-400"><i class="fa-solid fa-bullhorn mr-1"></i> เปิดให้บริการปกติในสัปดาห์ถัดไป</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ส่วนปฏิทินการศึกษา (กำหนดเวลา ปี 2570) -->
+  <section id="academic-calendar" class="py-16 px-4 md:px-8 bg-pastel-cream border-t border-lime-100">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-olive font-semibold text-xs md:text-sm uppercase tracking-widest bg-white px-3.5 py-1 rounded-full shadow-sm">
+          Academic Calendar 2570
+        </span>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800 mt-2">
+          ปฏิทินการศึกษา (กำหนดเวลา ปี 2570)
+        </h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-2">
+          กำหนดการเปิด-ปิดภาคเรียนและเวลาเรียนตลอดปี 2570 ของนิทานศิลป์ at บ้านดรุณ (สุขสอน)
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 bg-white p-4 rounded-3xl border border-lime-100 shadow-sm">
+          <div class="rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center">
+            <img src="images/ปี 2570.png" onerror="this.onerror=null; this.src='https://placehold.co/600x600/EFF5D5/657E1A?text=Academic+Calendar+2570';" alt="กำหนดเวลา ปี 2570" class="w-full h-auto object-contain">
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white p-6 rounded-3xl border border-lime-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-olive bg-pastel-green px-3 py-1 rounded-full">เทอมที่ 1</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-800 mt-2">5 มกราคม – 9 เมษายน 2570</h3>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-600 bg-pastel-cream px-4 py-2 rounded-xl border border-lime-100">
+              (เวลาเรียน 67 วัน)
+            </span>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl border border-lime-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-olive bg-pastel-green px-3 py-1 rounded-full">เทอมที่ 2</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-800 mt-2">10 พฤษภาคม – 20 สิงหาคม 2570</h3>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-600 bg-pastel-cream px-4 py-2 rounded-xl border border-lime-100">
+              (เวลาเรียน 67 วัน)
+            </span>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl border border-lime-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-olive bg-pastel-green px-3 py-1 rounded-full">เทอมที่ 3</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-800 mt-2">1 กันยายน – 15 ธันวาคม 2570</h3>
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-600 bg-pastel-cream px-4 py-2 rounded-xl border border-lime-100">
+              (เวลาเรียน 72 วัน)
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ไฮไลท์บริการเด่น -->
+  <section class="py-16 px-4 md:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <span class="text-olive font-semibold text-sm uppercase tracking-widest bg-pastel-green px-3 py-1 rounded-full">Services</span>
+          <h2 class="text-3xl font-bold text-slate-800 mt-2">โปรแกรมส่งเสริมพัฒนาการเด็ก</h2>
+        </div>
+        <a href="#page-services" onclick="navigateTo('services', event)" class="mt-4 md:mt-0 inline-flex items-center text-olive font-bold hover:underline">
+          ดูรายละเอียดบริการทั้งหมด <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-pastel-cream rounded-3xl p-6 border border-lime-100 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-lime-100 text-olive flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">กิจกรรม/ค่ายนิทานศิลป์</h3>
+          <p class="text-slate-600 text-sm mb-4">เสริมสร้างจินตนาการ สมาธิ และการจัดการอารมณ์ ผ่านสื่อเรื่องเล่าและศิลปะ</p>
+          <a href="#page-services" onclick="navigateTo('services', event)" class="text-olive font-semibold text-sm hover:underline">อ่านรายละเอียด →</a>
+        </div>
+
+        <div class="bg-pastel-cream rounded-3xl p-6 border border-lime-100 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-child-reaching"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">ประเมินพัฒนาการ 4 ด้าน</h3>
+          <p class="text-slate-600 text-sm mb-4">วิเคราะห์พัฒนาการ ร่างกาย อารมณ์ สังคม สติปัญญา วางแผนเฉพาะบุคคล</p>
+          <a href="#page-assessment" onclick="navigateTo('assessment', event)" class="text-olive font-semibold text-sm hover:underline">ทำแบบประเมิน →</a>
+        </div>
+
+        <div class="bg-pastel-cream rounded-3xl p-6 border border-lime-100 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">เวิร์กช็อปคุณแม่</h3>
+          <p class="text-slate-600 text-sm mb-4">เรียนรู้เทคนิค Positive Parenting การใช้นิทานสร้างสายสัมพันธ์อันอบอุ่น</p>
+          <a href="#page-services" onclick="navigateTo('services', event)" class="text-olive font-semibold text-sm hover:underline">ดูตารางอบรม →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. กล่องเชิญชวนประเมิน & จองคิว -->
+  <section class="py-16 px-4 md:px-8 bg-white">
+    <div class="max-w-5xl mx-auto bg-gradient-to-r from-pastel-green to-lime-200 rounded-3xl p-8 md:p-12 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6 border border-lime-300">
+      <div class="text-center md:text-left">
+        <h3 class="text-2xl md:text-3xl font-bold text-slate-800 mb-2">อยากทราบแนวทางพัฒนาการของลูกน้อย?</h3>
+        <p class="text-slate-600 text-sm md:text-base">ทำแบบประเมินเบื้องต้นออนไลน์ได้ฟรี หรือจองคิวเข้ามาพูดคุยกับคุณครูผู้เชี่ยวชาญได้ที่ศูนย์</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+        <a href="#page-assessment" onclick="navigateTo('assessment', event)" class="bg-white hover:bg-slate-50 text-olive font-semibold px-6 py-3.5 rounded-xl shadow text-center text-sm transition">
+          เริ่มทำแบบประเมิน
+        </a>
+        <a href="#page-appointment" onclick="navigateTo('appointment', event)" class="bg-olive hover:bg-olive-dark text-white font-semibold px-6 py-3.5 rounded-xl shadow text-center text-sm transition">
+          จองคิวนัดหมาย
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ส่วนกล่องรับฟีดแบ็ค & แสดงความคิดเห็นสด -->
+  <section class="py-16 px-4 md:px-8 bg-white border-t border-lime-100">
+    <div class="max-w-4xl mx-auto">
+
+      <div class="text-center mb-10">
+        <span class="text-olive font-semibold text-xs md:text-sm uppercase tracking-widest bg-pastel-green px-3.5 py-1 rounded-full shadow-sm">
+          Share Your Experience
+        </span>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800 mt-2">
+          ร่วมแบ่งปันความประทับใจ & ข้อเสนอแนะ
+        </h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-2">
+          ทุกคะแนนและข้อความของคุณพ่อคุณแม่คือกำลังใจอันล้ำค่าในการพัฒนาพื้นที่แห่งนี้
+        </p>
+      </div>
+
+      <!-- ฟอร์มกรอกฟีดแบ็ค -->
+      <div class="bg-pastel-cream rounded-3xl p-6 sm:p-10 border border-lime-200 shadow-md mb-12">
+        <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)" class="space-y-5">
+          <div class="text-center pb-4 border-b border-lime-200/80">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
+              ให้คะแนนความพึงพอใจของคุณพ่อคุณแม่ *
+            </label>
+            <div class="flex items-center justify-center space-x-2 text-3xl sm:text-4xl cursor-pointer py-1" id="starRatingContainer">
+              <i class="fa-solid fa-star text-amber-400 transition transform hover:scale-125" onclick="setRating(1)"></i>
+              <i class="fa-solid fa-star text-amber-400 transition transform hover:scale-125" onclick="setRating(2)"></i>
+              <i class="fa-solid fa-star text-amber-400 transition transform hover:scale-125" onclick="setRating(3)"></i>
+              <i class="fa-solid fa-star text-amber-400 transition transform hover:scale-125" onclick="setRating(4)"></i>
+              <i class="fa-solid fa-star text-amber-400 transition transform hover:scale-125" onclick="setRating(5)"></i>
+            </div>
+            <span class="text-xs font-semibold text-olive mt-1 block" id="ratingLabel">ยอดเยี่ยมที่สุด (5 ดาว)</span>
+            <input type="hidden" id="selectedRating" value="5">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อคุณพ่อ / คุณแม่ *</label>
+              <input type="text" id="fbParent" required placeholder="เช่น คุณแม่น้ำมนต์" class="w-full rounded-xl border border-slate-200 p-2.5 text-xs sm:text-sm bg-white focus:outline-olive">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อน้อง & ช่วงวัย (ระบุหรือไม่ก็ได้)</label>
+              <input type="text" id="fbChild" placeholder="เช่น น้องต้นกล้า (วัย 4 ขวบ)" class="w-full rounded-xl border border-slate-200 p-2.5 text-xs sm:text-sm bg-white focus:outline-olive">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">กิจกรรมหรือบริการที่เคยเข้าร่วม *</label>
+            <select id="fbService" required class="w-full rounded-xl border border-slate-200 p-2.5 text-xs sm:text-sm bg-white focus:outline-olive">
+              <option value="">-- กรุณาเลือก --</option>
+              <option value="กิจกรรมค่ายนิทานศิลป์">กิจกรรมค่ายนิทานศิลป์</option>
+              <option value="การประเมินพัฒนาการ 4 ด้าน">การประเมินพัฒนาการ 4 ด้าน</option>
+              <option value="เวิร์กช็อป">เวิร์กช็อป</option>
+              <option value="ความประทับใจทั่วไป">ความประทับใจทั่วไป</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ความประทับใจ หรือสิ่งที่อยากให้เราพัฒนาเพิ่มเติม *</label>
+            <textarea id="fbMessage" rows="3" required placeholder="เล่าความรู้สึก หรือพัฒนาการของลูกน้อยที่นี่ได้เลยค่ะ..." class="w-full rounded-xl border border-slate-200 p-3 text-xs sm:text-sm bg-white focus:outline-olive"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-olive hover:bg-olive-dark text-white py-3.5 rounded-xl font-bold shadow-md transition text-xs sm:text-sm flex items-center justify-center space-x-2">
+            <span>ส่งข้อเสนอแนะ & เผยแพร่ความประทับใจ</span>
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+          </button>
+        </form>
+
+        <div id="fbSuccessToast" class="hidden mt-4 p-4 bg-lime-100 text-olive-dark border border-lime-300 rounded-2xl text-center text-xs font-semibold">
+          <i class="fa-solid fa-heart mr-1 text-rose-500"></i> ขอบพระคุณค่ะ! ข้อคิดเห็นของคุณแม่ถูกเพิ่มลงในบอร์ดด้านล่างเรียบร้อยแล้วค่ะ
+        </div>
+      </div>
+
+      <!-- พื้นที่แสดงรีวิวด้านล่าง -->
+      <div>
+        <div class="flex items-center justify-between mb-6 pb-2 border-b border-lime-100">
+          <h3 class="text-xl font-bold text-slate-800 flex items-center space-x-2">
+            <i class="fa-regular fa-comments text-olive"></i>
+            <span>เสียงตอบรับล่าสุดจากคุณพ่อคุณแม่</span>
+          </h3>
+          <span id="reviewCountBadge" class="text-xs bg-pastel-green text-olive font-bold px-3 py-1 rounded-full">0 ความคิดเห็น</span>
+        </div>
+
+        <div id="reviewsDisplayList" class="space-y-4">
+          <p id="noReviewsNotice" class="text-slate-400 text-xs text-center py-8">
+            ยังไม่มีข้อความความประทับใจ เป็นคุณแม่ท่านแรกที่ร่วมแบ่งปันประสบการณ์ด้านบนได้เลยนะคะ 💖
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  </div>
+
+  <!-- หน้าบริการของเรา (Services Page View) -->
+  <div id="page-services" class="page-view hidden">
+    <section class="bg-pastel-green/40 py-12 px-4 md:px-8 border-b border-lime-100">
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="text-olive font-semibold text-xs md:text-sm uppercase tracking-widest bg-white px-3.5 py-1 rounded-full shadow-sm">
+          Our Core Services & Programs
+        </span>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 mt-4 mb-4">
+          บริการและโปรแกรมส่งเสริมพัฒนาการ
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+          ผสมผสานศิลปะสร้างสรรค์ นิทานบำบัด และกิจกรรมลงมือทำ เพื่อเปิดพื้นที่ให้เด็กได้เรียนรู้และเติบโตอย่างมั่นคงจากภายใน
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 md:px-8 bg-white">
+      <div class="max-w-7xl mx-auto space-y-12" id="servicesCardsContainer">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-pastel-cream rounded-3xl p-6 sm:p-10 border border-lime-100 shadow-sm">
+          <div class="lg:col-span-5 h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md">
+            <img id="srvImg1" src="images/เด็ก1.jpg" alt="กิจกรรม" class="w-full h-full object-cover">
+          </div>
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center space-x-2 mb-2">
+                <span class="bg-lime-200 text-olive-dark text-xs font-bold px-3 py-1 rounded-full">กลุ่มย่อย / คอร์ส</span>
+                <span class="bg-white text-slate-500 text-xs px-3 py-1 rounded-full border">ค่าย & กิจกรรม</span>
+              </div>
+              <h2 id="srvTitle1" class="text-2xl sm:text-3xl font-bold text-slate-800 mb-3">1. ทดลองเรียนฟรี อายุ1.6-6 ขวบ</h2>
+              <p id="srvDesc1" class="text-slate-600 text-sm leading-relaxed mb-6">
+                พัฒนากล้ามเนื้อมัดเล็ก-มัดใหญ่ เคลื่อนไหวคล่องแคล่ว เสริมสร้างประสาทสัมผัส พร้อมลุยกับประสบการณ์ใหม่ๆ
+เสริมความมั่นคงจากภายใน มั่นใจในตนเอง พึ่งพาตัวเองได้ตามวัย พร้อมเปิดรับสังคมและสิ่งรอบตัว
+สร้างสมาธิจากการลงมือทำ ฝึกคิดอย่างเป็นระบบ มีความยืดหยุ่น พร้อมต่อยอดจินตนาการและความคิดสร้างสรรค์
+              </p>
+            </div>
+            <div>
+              <a href="#page-appointment" onclick="navigateTo('appointment', event)" class="inline-flex items-center bg-olive hover:bg-olive-dark text-white px-5 py-2.5 rounded-xl font-medium text-sm transition shadow">
+                จองคอร์สกิจกรรมนี้ <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-pastel-cream rounded-3xl p-6 sm:p-10 border border-lime-100 shadow-sm">
+          <div class="lg:col-span-7 flex flex-col justify-between order-2 lg:order-1">
+            <div>
+              <div class="flex items-center space-x-2 mb-2">
+                <span class="bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full">เด็กวัย 1 - 10 ปี</span>
+                <span class="bg-white text-slate-500 text-xs px-3 py-1 rounded-full border">แบบรายบุคคล (1-on-1)</span>
+              </div>
+              <h2 id="srvTitle2" class="text-2xl sm:text-3xl font-bold text-slate-800 mb-3">2. วิเคราะห์ & ส่งเสริมพัฒนาการ 4 ด้าน</h2>
+              <p id="srvDesc2" class="text-slate-600 text-sm leading-relaxed mb-6">
+                การประเมินรอบด้าน (ร่างกาย, อารมณ์-จิตใจ, สังคม, สติปัญญา) โดยทีมผู้เชี่ยวชาญด้านพัฒนาการเด็ก พร้อมให้คำปรึกษาเฉพาะบุคคล
+              </p>
+            </div>
+            <div>
+              <a href="#page-assessment" onclick="navigateTo('assessment', event)" class="inline-flex items-center bg-olive hover:bg-olive-dark text-white px-5 py-2.5 rounded-xl font-medium text-sm transition shadow">
+                เริ่มทำแบบประเมินเบื้องต้น <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md order-1 lg:order-2">
+            <img id="srvImg2" src="images/492313840_1160684389407317_6985202788534672309_n.jpg" alt="ประเมินพัฒนาการ" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-pastel-cream rounded-3xl p-6 sm:p-10 border border-lime-100 shadow-sm">
+          <div class="lg:col-span-5 h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md">
+            <img id="srvImg3" src="images/LINE_ALBUM_นำเสนอการเรียนรู้ 41269_261215_1.jpg" alt="เวิร์กช็อป" class="w-full h-full object-cover">
+          </div>
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center space-x-2 mb-2">
+                <span class="bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full">สำหรับผู้ปกครอง & คุณแม่</span>
+                <span class="bg-white text-slate-500 text-xs px-3 py-1 rounded-full border">Workshop</span>
+              </div>
+              <h2 id="srvTitle3" class="text-2xl sm:text-3xl font-bold text-slate-800 mb-3">3. เวิร์กช็อปคุณแม่ & การเลี้ยงดูเชิงบวก</h2>
+              <p id="srvDesc3" class="text-slate-600 text-sm leading-relaxed mb-6">
+                ยังไม่เปิดให้บริการ
+              </p>
+            </div>
+            <div>
+              <a href="#page-appointment" onclick="navigateTo('appointment', event)" class="inline-flex items-center bg-olive hover:bg-olive-dark text-white px-5 py-2.5 rounded-xl font-medium text-sm transition shadow">
+                ลงทะเบียนรอบอบรมถัดไป <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 ขั้นตอนง่าย ๆ ในการเริ่มต้นกับเรา -->
+    <section class="py-16 px-4 md:px-8 bg-pastel-cream border-t border-lime-100">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800">
+            4 ขั้นตอนง่าย ๆ ในการเริ่มต้นกับเรา
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm mt-2">
+            เปิดประสบการณ์การเรียนรู้ที่ดีที่สุดสำหรับบุตรหลานของคุณ
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-3xl p-7 border border-lime-100 shadow-sm hover:shadow-md transition text-center">
+            <div class="w-11 h-11 rounded-full bg-olive text-white font-bold flex items-center justify-center text-base mx-auto mb-5 shadow-sm">
+              1
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">เลือกโปรแกรม</h3>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              เลือกโปรแกรมกิจกรรมที่เหมาะกับช่วงวัยและความสนใจของเด็ก
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border border-lime-100 shadow-sm hover:shadow-md transition text-center">
+            <div class="w-11 h-11 rounded-full bg-olive text-white font-bold flex items-center justify-center text-base mx-auto mb-5 shadow-sm">
+              2
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">ประเมิน / ปรึกษา</h3>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              ทำแบบประเมินเบื้องต้น หรือพูดคุยแจ้งข้อมูลกับครูผู้เชี่ยวชาญ
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border border-lime-100 shadow-sm hover:shadow-md transition text-center">
+            <div class="w-11 h-11 rounded-full bg-olive text-white font-bold flex items-center justify-center text-base mx-auto mb-5 shadow-sm">
+              3
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">นัดหมายเวลา</h3>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              เลือกวันและเวลาที่สะดวกผ่านระบบออนไลน์ หรือโทรนัดล่วงหน้า
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border border-lime-100 shadow-sm hover:shadow-md transition text-center">
+            <div class="w-11 h-11 rounded-full bg-olive text-white font-bold flex items-center justify-center text-base mx-auto mb-5 shadow-sm">
+              4
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">รับการดูแลต่อเนื่อง</h3>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              เข้าร่วมกิจกรรมและรับข้อเสนอแนะเพื่อการดูแลต่อที่บ้าน
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- หน้าเกี่ยวกับเรา (About Page View) -->
+  <div id="page-about" class="page-view hidden">
+    <section class="bg-pastel-green/40 py-12 px-4 md:px-8 border-b border-lime-100">
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="text-olive font-semibold text-xs md:text-sm uppercase tracking-widest bg-white px-3.5 py-1 rounded-full shadow-sm">
+          Our Story & Philosophy
+        </span>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 mt-4 mb-4">
+          เกี่ยวกับ "นิทานศิลป์ (สุขสอน)"
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+          พื้นที่แห่งความสุข ความเข้าใจ และการเติบโตจากภายใน ที่ที่เด็กทุกคนได้เรียนรู้ตามจังหวะชีวิต
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 md:px-8 bg-white">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-olive font-bold text-sm tracking-wide bg-pastel-green px-3 py-1 rounded-full">จุดเริ่มต้นของเรา</span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800 leading-snug">
+            เพราะเด็กแต่ละคน คือผลงานศิลปะที่ไม่ซ้ำกัน
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <strong>"นิทานศิลป์ (สุขสอน)"</strong> พื้นที่บูรณาการกระบวนการเรียนรู้ ทักษะชีวิตและการเติบโตภายใน กลุ่มการศึกษาทางเลือกเพื่อพัฒนาและเสริมสร้าง ผ่านกิจกรรมและการลงมือทำค้นหาศักยภาพ ความหมายและคุณค่าของชีวิต
+          </p>
+          <div class="p-4 bg-pastel-cream rounded-2xl border-l-4 border-olive">
+            <p id="aboutStoryQuote" class="text-slate-700 italic text-sm">
+              "เราไม่ได้มุ่งหวังให้เด็กทุกคนกลายเป็นศิลปิน แต่เราหวังให้เด็กทุกคนเติบโตไปเป็นผู้ใหญ่ที่มีสุขภาพจิตที่แข็งแรง และมีความสุขกับชีวิต"
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white group">
+            <img id="aboutAtmosphereImg" src="images/unnamed.webp" alt="บรรยากาศการเรียนรู้" class="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition duration-500">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- หัวใจสำคัญของการเรียนรู้ที่นิทานศิลป์ (Core Values) -->
+    <section class="py-16 px-4 md:px-8 bg-pastel-cream border-t border-lime-100">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-olive font-semibold text-xs md:text-sm uppercase tracking-widest bg-pastel-green px-3.5 py-1 rounded-full shadow-sm">
+            CORE VALUES
+          </span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800 mt-3">
+            หัวใจสำคัญของการเรียนรู้ที่นิทานศิลป์
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm mt-2">
+            3 มิติหลักที่เรายึดถือในการจัดกระบวนการเรียนรู้สำหรับเด็กทุกคน
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-white rounded-3xl p-7 border border-lime-100 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-3">ใส่ใจแบบเฉพาะบุคคล</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              เราเคารพในจังหวะก้าว (Pace) ที่แตกต่างกันของเด็กแต่ละคน สังเกตและสนับสนุนตามความถนัดโดยไม่เปรียบเทียบ
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border border-lime-100 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-lime-100 text-lime-600 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-3">พัฒนาการ 4 ด้านที่สมดุล</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              ไม่เน้นเพียงวิชาการ แต่มุ่งเน้นความฉลาดทางอารมณ์ สังคม ทักษะชีวิต และการดูแลสุขภาพจิตตั้งแต่วัยเยาว์
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border border-lime-100 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-500 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-people-roof"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-3">ครอบครัวคือทีมเดียวกัน</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              เป็นเพื่อนคู่คิดของคุณแม่และผู้ปกครอง ให้คำแนะนำ เทคนิค และเครื่องมือเชิงบวก เพื่อนำไปปรับใช้ที่บ้านได้อย่างต่อเนื่อง
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- หน้าประเมินพัฒนาการ (Assessment Page View) -->
+  <div id="page-assessment" class="page-view hidden">
+    <section class="bg-pastel-green/40 py-12 px-4 md:px-8 border-b border-lime-100">
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="text-olive font-semibold text-xs md:text-sm uppercase tracking-widest bg-white px-3.5 py-1 rounded-full shadow-sm">
+          Child Development Screening
+        </span>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 mt-4 mb-4">
+          แบบประเมินพัฒนาการเบื้องต้น
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+          เครื่องมือคัดกรองเบื้องต้นเพื่อช่วยให้คุณพ่อคุณแม่เข้าใจพฤติกรรม จุดเด่น และสิ่งที่ควรส่งเสริมของลูกน้อย
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 md:px-8 bg-white">
+      <div class="max-w-3xl mx-auto bg-gradient-to-br from-pastel-green/60 to-lime-100/60 rounded-3xl p-6 sm:p-10 shadow-xl border border-lime-200">
+        <form id="assessmentForm" onsubmit="handleAssessment(event)" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อเล่นบุตรหลาน *</label>
+              <input type="text" id="childName" required placeholder="เช่น น้องตะวัน" class="w-full rounded-xl border border-slate-200 p-3 text-sm focus:outline-olive bg-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ช่วงอายุของเด็ก *</label>
+              <select id="childAge" required class="w-full rounded-xl border border-slate-200 p-3 text-sm focus:outline-olive bg-white">
+                <option value="">-- กรุณาเลือกช่วงอายุ --</option>
+                <option value="1-2">1 - 2 ขวบ (วัยเตาะแตะ)</option>
+                <option value="3-4">3 - 4 ขวบ (อนุบาลต้น)</option>
+                <option value="5-6">5 - 6 ขวบ (อนุบาลปลาย)</option>
+                <option value="7+">7 ขวบขึ้นไป (ประถมศึกษา)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-2">เรื่องที่คุณพ่อคุณแม่สังเกตเห็น หรือกังวลเป็นพิเศษ (เลือกได้หลายข้อ) *</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+              <label class="flex items-center space-x-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-lime-50 transition">
+                <input type="checkbox" name="concerns" value="focus" class="accent-olive w-4 h-4">
+                <span>สมาธิสั้น วอกแวก นั่งนิ่งได้ไม่นาน</span>
+              </label>
+              <label class="flex items-center space-x-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-lime-50 transition">
+                <input type="checkbox" name="concerns" value="speech" class="accent-olive w-4 h-4">
+                <span>พูดช้า ไม่ค่อยสบตา หรือสื่อสารยาก</span>
+              </label>
+              <label class="flex items-center space-x-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-lime-50 transition">
+                <input type="checkbox" name="concerns" value="emotion" class="accent-olive w-4 h-4">
+                <span>อารมณ์ฉุนเฉียว กรี๊ด หรือโมโหง่าย</span>
+              </label>
+              <label class="flex items-center space-x-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-lime-50 transition">
+                <input type="checkbox" name="concerns" value="social" class="accent-olive w-4 h-4">
+                <span>เข้ากับเพื่อนยาก ขี้อาย ติดพ่อแม่มาก</span>
+              </label>
+              <label class="flex items-center space-x-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-lime-50 transition">
+                <input type="checkbox" name="concerns" value="motor" class="accent-olive w-4 h-4">
+                <span>จับดินสอไม่มั่นคง ซุ่มซ่าม ชนบ่อย</span>
+              </label>
+              <label class="flex items-center space-x-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-lime-50 transition">
+                <input type="checkbox" name="concerns" value="normal" class="accent-olive w-4 h-4">
+                <span>พัฒนาการปกติดี อยากส่งเสริมความคิดสร้างสรรค์</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-olive hover:bg-olive-dark text-white py-3.5 rounded-xl font-bold shadow-md transition text-center text-sm md:text-base flex items-center justify-center space-x-2">
+            <span>ประมวลผลและดูคำแนะนำ</span>
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </button>
+        </form>
+
+        <div id="assessmentResult" class="hidden mt-8 p-6 bg-white rounded-2xl border-2 border-lime-300 shadow-xl space-y-4">
+          <div class="text-center pb-4 border-b border-slate-100">
+            <h3 class="text-xl font-bold text-slate-800" id="resultTitle">รายงานผลการวิเคราะห์เบื้องต้น</h3>
+            <p class="text-xs text-slate-500" id="resultSubtitle">สำหรับบุตรหลานของคุณ</p>
+          </div>
+          <div id="resultContent" class="text-sm text-slate-700 space-y-3 leading-relaxed"></div>
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <a href="#page-appointment" onclick="navigateTo('appointment', event)" class="flex-1 bg-olive hover:bg-olive-dark text-white py-2.5 px-4 rounded-xl text-xs font-semibold text-center shadow transition">
+              นัดหมายประเมิน 1-on-1 กับครูผู้เชี่ยวชาญ
+            </a>
+            <a href="#page-contact" onclick="navigateTo('contact', event)" class="flex-1 bg-white hover:bg-slate-50 text-olive border border-olive py-2.5 px-4 rounded-xl text-xs font-semibold text-center transition">
+              สอบถามข้อมูลเพิ่มเติมกับศูนย์
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- หน้าติดต่อเรา (Contact Page View) -->
+  <div id="page-contact" class="page-view hidden">
+    <section class="bg-pastel-green/40 py-12 px-4 md:px-8 border-b border-lime-100">
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="text-olive font-semibold text-xs md:text-sm uppercase tracking-widest bg-white px-3.5 py-1 rounded-full shadow-sm">
+          Get In Touch
+        </span>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 mt-4 mb-4">
+          ติดต่อสอบถาม & แผนที่ศูนย์
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+          ยินดีต้อนรับคุณพ่อคุณแม่และผู้ปกครองทุกท่าน หากมีคำถามหรือต้องการคำแนะนำ สามารถติดต่อเราได้ตามช่องทางด้านล่างนี้
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 md:px-8 bg-white">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-4 bg-pastel-cream rounded-2xl border border-lime-100">
+            <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-location-dot text-olive mr-2"></i>ที่ตั้งศูนย์</h4>
+            <p class="text-slate-600 text-xs mt-1"><strong>นิทานศิลป์ at บ้านดรุณ (สุขสอน)</strong></p>
+          </div>
+          <div class="p-4 bg-pastel-cream rounded-2xl border border-lime-100">
+            <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-phone text-olive mr-2"></i>เบอร์โทรศัพท์</h4>
+            <p class="text-slate-600 text-xs mt-1"><a href="tel:0650966364" id="contactPhoneText" class="hover:text-olive font-semibold text-sm">065-096-6364</a></p>
+          </div>
+          <div class="p-4 bg-pastel-cream rounded-2xl border border-lime-100">
+            <h4 class="font-bold text-slate-800 text-sm"><i class="fa-regular fa-clock text-olive mr-2"></i>เวลาทำการ</h4>
+            <p id="contactHoursText" class="text-slate-600 text-xs mt-1">เปิดให้บริการ วันจันทร์ - วันศุกร์ (หยุดวันเสาร์ - อาทิตย์) เวลา 09.00 - 15.00 น.</p>
+          </div>
+          <div class="p-4 bg-pastel-cream rounded-2xl border border-lime-100 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-map-location-dot text-olive mr-2"></i>แผนที่ Google Map</h4>
+              <a id="contactMapExternalLink" href="https://maps.google.com/?q=นิทานศิลป์+at+บ้านดรุณ" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-olive hover:underline">เปิดใน Google Maps</a>
+            </div>
+            <div id="contactMapFrameWrap" class="rounded-2xl overflow-hidden border border-lime-200 bg-white h-56">
+              <iframe id="contactMapIframe" src="https://www.google.com/maps?q=%E0%B8%99%E0%B8%B4%E0%B8%97%E0%B8%B2%E0%B8%99%E0%B8%A8%E0%B8%B4%E0%B8%A5%E0%B8%9B%E0%B9%8C+at+%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B8%A3%E0%B8%B8%E0%B8%93&output=embed" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="แผนที่นิทานศิลป์ at บ้านดรุณ"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="bg-pastel-cream rounded-3xl p-6 sm:p-10 border border-lime-200 shadow-md">
+            <h3 class="text-2xl font-bold text-slate-800 mb-4">ส่งข้อความถึงเรา</h3>
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <input type="text" id="contactName" required placeholder="ชื่อผู้ติดต่อ / ผู้ปกครอง *" class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input type="tel" id="contactPhone" required placeholder="เบอร์โทรศัพท์ *" class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white">
+                <input type="email" id="contactEmail" required placeholder="อีเมล *" class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white">
+              </div>
+              <select id="contactTopic" class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white">
+                <option value="สอบถามข้อมูลทั่วไป">สอบถามข้อมูลทั่วไป</option>
+                <option value="สอบถามโปรแกรมพัฒนาการและกิจกรรม">สอบถามโปรแกรมพัฒนาการและกิจกรรม</option>
+                <option value="สอบถามเรื่องเวิร์กช็อปคุณแม่">สอบถามเรื่องเวิร์กช็อปคุณแม่</option>
+              </select>
+              <textarea id="contactMessage" rows="4" required placeholder="พิมพ์ข้อความของคุณที่นี่..." class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white"></textarea>
+              <button type="submit" class="w-full bg-olive hover:bg-olive-dark text-white py-3.5 rounded-xl font-bold shadow-md transition text-sm">
+                ส่งข้อความ <i class="fa-solid fa-paper-plane ml-1"></i>
+              </button>
+            </form>
+            <div id="contactSuccessMsg" class="hidden mt-4 p-4 bg-white rounded-2xl border border-lime-300 text-center text-xs text-slate-700 font-semibold">
+              ส่งข้อความเรียบร้อยแล้วค่ะ เจ้าหน้าที่จะติดต่อกลับโดยเร็วที่สุด
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- หน้าจองคิวนัดหมาย (Appointment Page View) -->
+  <div id="page-appointment" class="page-view hidden">
+    <section class="bg-pastel-green/40 py-12 px-4 md:px-8 border-b border-lime-100">
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="text-olive font-semibold text-xs md:text-sm uppercase tracking-widest bg-white px-3.5 py-1 rounded-full shadow-sm">
+          Appointment Booking
+        </span>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 mt-4 mb-4">
+          จองคิวเข้าร่วมกิจกรรม & นัดปรึกษา
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+          เลือกวันและเวลาที่สะดวก เพื่อให้ทีมคุณครูเตรียมการดูแลบุตรหลานของคุณอย่างอบอุ่น
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 md:px-8 bg-white">
+      <div class="max-w-3xl mx-auto bg-pastel-cream rounded-3xl p-6 sm:p-10 border border-lime-200 shadow-md">
+        <form id="bookingMainForm" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" id="parentName" required placeholder="ชื่อ - นามสกุล ผู้ปกครอง *" class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white">
+            <input type="tel" id="parentPhone" required placeholder="เบอร์โทรศัพท์ติดต่อ *" class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" id="bookingChildName" required placeholder="ชื่อเล่นเด็ก *" class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white">
+            <input type="text" id="bookingChildAge" required placeholder="อายุ (เช่น 3 ขวบ 6 เดือน) *" class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white">
+          </div>
+          <select id="selectedService" required class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white">
+            <option value="">-- เลือกโปรแกรมที่ต้องการเข้ารับบริการ --</option>
+            <option value="กิจกรรมนิทานศิลป์บูรณาการ">กิจกรรมนิทานศิลป์บูรณาการ</option>
+            <option value="ประเมินพัฒนาการ 4 ด้าน (1-on-1)">ประเมินพัฒนาการ 4 ด้าน (1-on-1)</option>
+            <option value="เวิร์กช็อปคุณแม่">เวิร์กช็อปคุณแม่</option>
+          </select>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="date" id="bookingDate" required class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white">
+            <select id="bookingTimeSlot" required class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white">
+              <option value="">-- เลือกช่วงเวลา --</option>
+              <option value="รอบเช้า 09.30 - 11.30 น.">รอบเช้า 09.30 - 11.30 น.</option>
+              <option value="รอบบ่าย 13.00 - 15.00 น.">รอบบ่าย 13.00 - 15.00 น.</option>
+            </select>
+          </div>
+          <textarea id="bookingNotes" rows="3" placeholder="สิ่งที่ต้องการให้คุณครูทราบล่วงหน้า..." class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-white"></textarea>
+          <button type="submit" class="w-full bg-olive hover:bg-olive-dark text-white py-3.5 rounded-xl font-bold shadow-md transition text-sm">
+            ยืนยันการจองคิวนัดหมาย <i class="fa-solid fa-check-circle ml-1"></i>
+          </button>
+        </form>
+
+        <div id="bookingConfirmationCard" class="hidden mt-6 p-6 bg-white rounded-2xl border-2 border-lime-300 shadow-xl space-y-2 text-xs text-slate-700">
+          <h3 class="text-lg font-bold text-olive text-center">จองคิวนัดหมายสำเร็จ!</h3>
+          <p><strong>รหัสจอง:</strong> <span id="resBookingRef" class="font-mono font-bold"></span></p>
+          <p><strong>ผู้ปกครอง:</strong> <span id="resParentName"></span></p>
+          <p><strong>น้อง:</strong> <span id="resChildName"></span></p>
+          <p><strong>โปรแกรม:</strong> <span id="resService"></span></p>
+          <p><strong>วันและเวลา:</strong> <span id="resDateTime"></span></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- หน้าระบบหลังบ้านแอดมิน (Admin Portal View) -->
+  <div id="page-admin" class="page-view hidden">
+    <section class="py-12 px-4 md:px-8 max-w-7xl mx-auto">
+      <div id="adminLoginBox" class="max-w-md mx-auto bg-white rounded-3xl p-8 shadow-xl border border-lime-200">
+        <div class="text-center mb-6">
+          <div class="w-14 h-14 mx-auto rounded-full bg-pastel-green text-olive flex items-center justify-center text-2xl mb-3">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-800">เข้าสู่ระบบแอดมิน</h2>
+          <p class="text-xs text-slate-500 mt-1">กรอกชื่อผู้ใช้แอดมินหรือรหัสประจำตัวของครูแต่ละคนเพื่อเข้าใช้งาน</p>
+        </div>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อผู้ใช้แอดมิน / ชื่อคุณครู</label>
+            <input type="text" id="adminUserInput" placeholder="เช่น webmaster หรือชื่อคุณครู" class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-slate-50">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">รหัสประจำตัวครู (แต่ละคน)</label>
+            <input type="password" id="adminTeacherCodeInput" placeholder="กรอกรหัสประจำตัวคุณครู" class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-slate-50">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">รหัสผ่านระบบ (สำหรับบัญชีหลัก)</label>
+            <input type="password" id="adminPassInput" placeholder="กรอกรหัสผ่าน (ถ้าล็อกอินด้วยบัญชีหลัก)" class="w-full rounded-xl border border-slate-200 p-3 text-sm bg-slate-50">
+          </div>
+          <button type="submit" class="w-full bg-olive hover:bg-olive-dark text-white py-3 rounded-xl font-bold text-sm shadow transition">
+            เข้าสู่ระบบหลังบ้าน
+          </button>
+        </form>
+      </div>
+
+      <div id="adminPanelBox" class="hidden space-y-6">
+        <!-- แถบส่วนหัวของศูนย์ควบคุมหลังบ้าน -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-lime-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-11 h-11 rounded-2xl bg-olive text-white flex items-center justify-center text-lg shadow-sm">
+              <i class="fa-solid fa-sliders"></i>
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-800">ศูนย์ควบคุมหลังบ้าน (Full CMS)</h2>
+              <p class="text-xs text-olive font-medium">แก้ไขแล้วอัปเดตหน้าเว็บจริงทันที • <span id="adminActiveActorLabel" class="text-slate-600">ผู้ดูแลระบบ</span></p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 flex items-center space-x-1.5">
+              <i class="fa-solid fa-crown text-amber-500"></i>
+              <span id="adminRoleBadge">Staff / Master</span>
+            </span>
+            <button type="button" onclick="navigateTo('home')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-lime-100 hover:bg-lime-200 text-olive-dark transition flex items-center space-x-1.5">
+              <i class="fa-regular fa-eye"></i>
+              <span>กลับไปดูหน้าเว็บจริง</span>
+            </button>
+            <button type="button" onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+              ออกจากระบบ
+            </button>
+          </div>
+        </div>
+
+        <!-- โครงสร้างหลัก: แถบเมนูซ้าย + พื้นที่ทำงานขวา -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- แถบเมนูด้านซ้าย -->
+          <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-3xl p-4 border border-lime-200 shadow-sm space-y-5">
+            <div>
+              <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">รายการหลัก</p>
+              <div class="space-y-1">
+                <button type="button" id="adminMenu-bookings" onclick="switchAdminTab('bookings')" class="admin-menu-btn w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-pastel-cream transition">
+                  <span class="flex items-center space-x-2.5">
+                    <i class="fa-regular fa-calendar-check text-olive text-sm"></i>
+                    <span>คิวนัดหมายผู้ปกครอง</span>
+                  </span>
+                  <span id="adminBookingCount" class="bg-pastel-green text-olive px-2 py-0.5 rounded-full text-[11px]">0</span>
+                </button>
+                <button type="button" id="adminMenu-inbox" onclick="switchAdminTab('inbox')" class="admin-menu-btn w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-pastel-cream transition">
+                  <span class="flex items-center space-x-2.5">
+                    <i class="fa-solid fa-inbox text-olive text-sm"></i>
+                    <span>กล่องข้อความติดต่อ</span>
+                  </span>
+                  <span id="adminInboxCount" class="bg-rose-100 text-rose-600 px-2 py-0.5 rounded-full text-[11px]">0</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p class="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">แก้ไขเนื้อหาและรูปภาพจริง</p>
+              <div class="space-y-1">
+                <button type="button" id="adminMenu-home" onclick="switchAdminTab('home')" class="admin-menu-btn w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-pastel-cream transition text-left">
+                  <i class="fa-solid fa-house text-olive text-sm w-4 text-center"></i>
+                  <span>หน้าแรก (Home)</span>
+                </button>
+                <button type="button" id="adminMenu-services" onclick="switchAdminTab('services')" class="admin-menu-btn w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-pastel-cream transition text-left">
+                  <i class="fa-solid fa-layer-group text-olive text-sm w-4 text-center"></i>
+                  <span>บริการและโปรแกรม</span>
+                </button>
+                <button type="button" id="adminMenu-about" onclick="switchAdminTab('about')" class="admin-menu-btn w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-pastel-cream transition text-left">
+                  <i class="fa-solid fa-heart text-olive text-sm w-4 text-center"></i>
+                  <span>เกี่ยวกับเรา & ปฏิทิน 2570</span>
+                </button>
+                <button type="button" id="adminMenu-contact" onclick="switchAdminTab('contact')" class="admin-menu-btn w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-pastel-cream transition text-left">
+                  <i class="fa-solid fa-phone text-olive text-sm w-4 text-center"></i>
+                  <span>ข้อมูลติดต่อ & เวลา</span>
+                </button>
+                <button type="button" id="adminMenu-teachers" onclick="switchAdminTab('teachers')" class="admin-menu-btn w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold bg-pastel-dark text-amber-300 shadow-sm transition text-left">
+                  <i class="fa-solid fa-crown text-amber-300 text-sm w-4 text-center"></i>
+                  <span>จัดการคุณครู (Master)</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- พื้นที่จัดการเนื้อหาฝั่งขวา -->
+          <div class="lg:col-span-8 xl:col-span-9 space-y-6">
+            <!-- 1. คิวนัดหมายผู้ปกครอง -->
+            <div id="adminTab-bookings" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-lime-200 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-800">คิวนัดหมายผู้ปกครอง</h3>
+                  <p class="text-xs text-slate-500">ตรวจสอบและจัดการรายการจองคิวเข้าร่วมกิจกรรมและปรึกษา</p>
+                </div>
+                <button type="button" onclick="exportBookingsCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm">
+                  <i class="fa-solid fa-file-excel mr-1"></i> ดาวน์โหลด CSV
+                </button>
+              </div>
+              <div id="adminBookingsList" class="space-y-3 text-xs"></div>
+            </div>
+
+            <!-- 2. กล่องข้อความติดต่อ -->
+            <div id="adminTab-inbox" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-lime-200 shadow-sm space-y-4">
+              <div class="pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-slate-800">กล่องข้อความติดต่อ</h3>
+                <p class="text-xs text-slate-500">ข้อความสอบถามและคำแนะนำที่ผู้ปกครองส่งผ่านหน้าติดต่อเรา</p>
+              </div>
+              <div id="adminInboxList" class="space-y-3 text-xs"></div>
+            </div>
+
+            <!-- 3. แก้ไขเนื้อหา: หน้าแรก (Home) -->
+            <div id="adminTab-home" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-lime-200 shadow-sm space-y-5 text-xs">
+              <div class="pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-slate-800">แก้ไขเนื้อหา & ปฏิทินการศึกษา (หน้าแรก)</h3>
+                <p class="text-xs text-slate-500">อัปเดตกำหนดการเปิด-ปิดภาคเรียนปี 2570 บนหน้าแรกได้ทันที</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-pastel-cream border border-lime-100 space-y-2">
+                  <label class="block font-bold text-olive">เทอมที่ 1</label>
+                  <input type="text" id="cmsTerm1Date" value="5 มกราคม – 9 เมษายน 2570" class="w-full rounded-xl border p-2.5 bg-white">
+                  <input type="text" id="cmsTerm1Days" value="(เวลาเรียน 67 วัน)" class="w-full rounded-xl border p-2.5 bg-white">
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-cream border border-lime-100 space-y-2">
+                  <label class="block font-bold text-olive">เทอมที่ 2</label>
+                  <input type="text" id="cmsTerm2Date" value="10 พฤษภาคม – 20 สิงหาคม 2570" class="w-full rounded-xl border p-2.5 bg-white">
+                  <input type="text" id="cmsTerm2Days" value="(เวลาเรียน 67 วัน)" class="w-full rounded-xl border p-2.5 bg-white">
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-cream border border-lime-100 space-y-2">
+                  <label class="block font-bold text-olive">เทอมที่ 3</label>
+                  <input type="text" id="cmsTerm3Date" value="1 กันยายน – 15 ธันวาคม 2570" class="w-full rounded-xl border p-2.5 bg-white">
+                  <input type="text" id="cmsTerm3Days" value="(เวลาเรียน 72 วัน)" class="w-full rounded-xl border p-2.5 bg-white">
+                </div>
+              </div>
+
+              <button type="button" onclick="saveAdminCMS()" class="bg-olive hover:bg-olive-dark text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow">
+                บันทึกการเปลี่ยนแปลงหน้าแรก
+              </button>
+            </div>
+
+            <!-- 4. แก้ไขเนื้อหา: บริการและโปรแกรม -->
+            <div id="adminTab-services" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-lime-200 shadow-sm space-y-5 text-xs">
+              <div class="pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-slate-800">แก้ไขเนื้อหา & รูปภาพ (บริการและโปรแกรม)</h3>
+                <p class="text-xs text-slate-500">ปรับชื่อ รายละเอียด และลิงก์รูปภาพของแต่ละโปรแกรมบนหน้าบริการของเรา</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="space-y-2 p-4 rounded-2xl bg-pastel-cream border border-lime-100">
+                  <p class="font-bold text-olive">บริการที่ 1</p>
+                  <input type="text" id="cmsSrvTitle1" placeholder="ชื่อบริการที่ 1" class="w-full rounded-xl border p-2.5 bg-white">
+                  <textarea id="cmsSrvDesc1" rows="3" placeholder="รายละเอียดบริการที่ 1" class="w-full rounded-xl border p-2.5 bg-white"></textarea>
+                  <input type="text" id="cmsSrvImg1" placeholder="URL รูปภาพบริการที่ 1" class="w-full rounded-xl border p-2.5 bg-white">
+                </div>
+                <div class="space-y-2 p-4 rounded-2xl bg-pastel-cream border border-lime-100">
+                  <p class="font-bold text-olive">บริการที่ 2</p>
+                  <input type="text" id="cmsSrvTitle2" placeholder="ชื่อบริการที่ 2" class="w-full rounded-xl border p-2.5 bg-white">
+                  <textarea id="cmsSrvDesc2" rows="3" placeholder="รายละเอียดบริการที่ 2" class="w-full rounded-xl border p-2.5 bg-white"></textarea>
+                  <input type="text" id="cmsSrvImg2" placeholder="URL รูปภาพบริการที่ 2" class="w-full rounded-xl border p-2.5 bg-white">
+                </div>
+                <div class="space-y-2 p-4 rounded-2xl bg-pastel-cream border border-lime-100">
+                  <p class="font-bold text-olive">บริการที่ 3</p>
+                  <input type="text" id="cmsSrvTitle3" placeholder="ชื่อบริการที่ 3" class="w-full rounded-xl border p-2.5 bg-white">
+                  <textarea id="cmsSrvDesc3" rows="3" placeholder="รายละเอียดบริการที่ 3" class="w-full rounded-xl border p-2.5 bg-white"></textarea>
+                  <input type="text" id="cmsSrvImg3" placeholder="URL รูปภาพบริการที่ 3" class="w-full rounded-xl border p-2.5 bg-white">
+                </div>
+              </div>
+
+              <button type="button" onclick="saveAdminCMS()" class="bg-olive hover:bg-olive-dark text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow">
+                บันทึกการเปลี่ยนแปลงบริการ
+              </button>
+            </div>
+
+            <!-- 5. แก้ไขเนื้อหา: เกี่ยวกับเรา -->
+            <div id="adminTab-about" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-lime-200 shadow-sm space-y-5 text-xs">
+              <div class="pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-slate-800">แก้ไขเนื้อหา & รูปภาพ (เกี่ยวกับเรา)</h3>
+                <p class="text-xs text-slate-500">แก้ไขข้อความปรัชญาและรูปภาพบรรยากาศในหน้าเกี่ยวกับเรา</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-pastel-cream border border-lime-100">
+                  <label class="block font-bold text-slate-700 mb-1.5">คำคม/ปรัชญาหน้าเกี่ยวกับเรา</label>
+                  <input type="text" id="cmsAboutQuote" class="w-full rounded-xl border p-2.5 bg-white">
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-cream border border-lime-100">
+                  <label class="block font-bold text-slate-700 mb-1.5">ลิงก์รูปภาพบรรยากาศ (หน้าเกี่ยวกับเรา)</label>
+                  <input type="text" id="cmsAboutImg" placeholder="https://... หรือ images/..." class="w-full rounded-xl border p-2.5 bg-white">
+                </div>
+              </div>
+
+              <button type="button" onclick="saveAdminCMS()" class="bg-olive hover:bg-olive-dark text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow">
+                บันทึกการเปลี่ยนแปลงหน้าเกี่ยวกับเรา
+              </button>
+            </div>
+
+            <!-- 6. แก้ไขเนื้อหา: ข้อมูลติดต่อ & เวลา -->
+            <div id="adminTab-contact" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-lime-200 shadow-sm space-y-5 text-xs">
+              <div class="pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-slate-800">ข้อมูลติดต่อ & เวลาทำการ / แผนที่</h3>
+                <p class="text-xs text-slate-500">ตั้งค่าเบอร์โทรศัพท์ เวลาทำการ และแผนที่ Google Map</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-pastel-cream border border-lime-100">
+                  <label class="block font-bold text-slate-700 mb-1.5">เบอร์โทรศัพท์</label>
+                  <input type="text" id="cmsContactPhone" class="w-full rounded-xl border p-2.5 bg-white">
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-cream border border-lime-100">
+                  <label class="block font-bold text-slate-700 mb-1.5">เวลาทำการ</label>
+                  <input type="text" id="cmsContactHours" class="w-full rounded-xl border p-2.5 bg-white">
+                </div>
+                <div class="p-4 rounded-2xl bg-pastel-cream border border-lime-100">
+                  <label class="block font-bold text-slate-700 mb-1.5">ลิงก์ฝังแผนที่ Google Map</label>
+                  <input type="text" id="cmsGoogleMapUrl" placeholder="วาง https://www.google.com/maps/embed?..." class="w-full rounded-xl border p-2.5 bg-white">
+                </div>
+              </div>
+
+              <button type="button" onclick="saveAdminCMS()" class="bg-olive hover:bg-olive-dark text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow">
+                บันทึกข้อมูลติดต่อและแผนที่
+              </button>
+            </div>
+
+            <!-- 7. จัดการรายชื่อคุณครู & ข้อมูลระบบ (Master) -->
+            <div id="adminTab-teachers" class="bg-white rounded-3xl p-6 sm:p-8 border border-lime-200 shadow-sm space-y-6 text-xs">
+              <div class="pb-3 border-b border-slate-100">
+                <h3 class="text-lg sm:text-xl font-bold text-slate-800">จัดการรายชื่อคุณครู & ข้อมูลระบบ (Super Admin)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">เพิ่ม/ลบ/แก้ไขบัญชีคุณครู ตำแหน่ง และรหัสประจำตัวที่มีสิทธิ์เข้าใช้งานระบบหลังบ้าน</p>
+              </div>
+
+              <!-- ตารางรายชื่อคุณครู -->
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                      <th class="py-3 px-4 font-bold">ชื่อคุณครู</th>
+                      <th class="py-3 px-4 font-bold">ตำแหน่ง</th>
+                      <th class="py-3 px-4 font-bold">รหัสผ่าน / รหัสประจำตัว</th>
+                      <th class="py-3 px-4 font-bold text-center">ลบ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cmsTeacherCodesList" class="divide-y divide-slate-100 bg-white"></tbody>
+                </table>
+              </div>
+
+              <!-- ฟอร์มเพิ่มคุณครูท่านใหม่ -->
+              <div class="p-5 rounded-2xl bg-pastel-cream border border-lime-200 space-y-3">
+                <h4 class="font-bold text-slate-800 flex items-center space-x-1.5">
+                  <i class="fa-solid fa-plus text-olive"></i>
+                  <span>เพิ่มคุณครูท่านใหม่</span>
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <input type="text" id="newTeacherName" placeholder="ชื่อคุณครู (เช่น ครูฟ้า)" class="rounded-xl border border-slate-200 p-2.5 bg-white">
+                  <input type="text" id="newTeacherRole" placeholder="ตำแหน่ง (เช่น ดูแลศิลปะ)" class="rounded-xl border border-slate-200 p-2.5 bg-white">
+                  <input type="text" id="newTeacherCode" placeholder="รหัสผ่าน / รหัสประจำตัว (เช่น 1234)" class="rounded-xl border border-slate-200 p-2.5 bg-white font-mono">
+                </div>
+                <button type="button" onclick="addTeacherCredentialRow()" class="bg-olive hover:bg-olive-dark text-white px-4 py-2.5 rounded-xl font-bold shadow-sm transition">
+                  บันทึกเพิ่มคุณครูใหม่
+                </button>
+              </div>
+
+              <!-- ตั้งค่ารหัสแอดมินหลัก & รหัสมาสเตอร์ -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-50 border space-y-2.5">
+                  <h4 class="font-bold text-slate-800">บัญชีแอดมินหลัก</h4>
+                  <div>
+                    <label class="block font-semibold text-slate-600 mb-1">ชื่อผู้ใช้แอดมินหลัก</label>
+                    <input type="text" id="cmsAdminUsername" class="w-full rounded-xl border p-2.5 bg-white">
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-600 mb-1">รหัสผ่านแอดมินหลัก</label>
+                    <input type="text" id="cmsAdminPassword" class="w-full rounded-xl border p-2.5 bg-white">
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+                  <h4 class="font-bold text-slate-800">รหัสประจำตัวมาสเตอร์ (Master Code)</h4>
+                  <div>
+                    <label class="block font-semibold text-slate-600 mb-1">รหัสมาสเตอร์</label>
+                    <input type="text" id="cmsMasterCode" placeholder="เช่น MASTER70" class="w-full rounded-xl border p-2.5 bg-white font-mono">
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-600 mb-1">ชื่อผู้ถือสิทธิ์มาสเตอร์</label>
+                    <input type="text" id="cmsMasterLabel" placeholder="เช่น มาสเตอร์ระบบ" class="w-full rounded-xl border p-2.5 bg-white">
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex justify-end">
+                <button type="button" onclick="saveAdminCMS()" class="bg-olive hover:bg-olive-dark text-white px-5 py-2.5 rounded-xl font-bold shadow">
+                  บันทึกการเปลี่ยนแปลงทั้งหมด
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal อ่านตัวอย่าง E-Book -->
+  <div id="bookPreviewModal" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl rounded-3xl p-6 shadow-2xl relative space-y-4">
+      <button type="button" onclick="closeBookPreview()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 id="previewBookTitle" class="text-lg font-bold text-slate-800 pr-6">ตัวอย่างหนังสือ</h3>
+      <div id="previewBookBody" class="text-xs sm:text-sm text-slate-700 bg-pastel-cream p-4 rounded-2xl border border-lime-100 space-y-2 max-h-72 overflow-y-auto"></div>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeBookPreview()" class="bg-olive text-white px-4 py-2 rounded-xl text-xs font-bold">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. ส่วนท้ายเว็บ (Footer สมบูรณ์) -->
+  <footer class="bg-pastel-dark text-white py-12 px-4 md:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div class="space-y-4 md:col-span-1">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-full bg-white p-1 flex items-center justify-center shadow-sm overflow-hidden">
+            <img src="โลโก้นิานศิลป์.jpg" onerror="this.onerror=null; this.src='images/logo.png';" alt="โลโก้นิทานศิลป์ (สุขสอน)" class="w-full h-full object-contain">
+          </div>
+          <span class="text-lg font-bold">นิทานศิลป์ (สุขสอน)</span>
+        </div>
+      </div>
+
+      <div>
+        <h5 class="font-bold text-sm text-lime-300 uppercase tracking-wider mb-4">หน้าเว็บไซต์</h5>
+        <ul class="space-y-2 text-xs text-slate-300">
+          <li><a href="#page-home" onclick="navigateTo('home', event)" class="hover:text-white transition">หน้าแรก</a></li>
+          <li><a href="#page-services" onclick="navigateTo('services', event)" class="hover:text-white transition">บริการของเรา</a></li>
+          <li><a href="#page-about" onclick="navigateTo('about', event)" class="hover:text-white transition">เกี่ยวกับเรา</a></li>
+          <li><a href="#page-assessment" onclick="navigateTo('assessment', event)" class="hover:text-white transition">ประเมินพัฒนาการ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-bold text-sm text-lime-300 uppercase tracking-wider mb-4">บริการช่วยเหลือ</h5>
+        <ul class="space-y-2 text-xs text-slate-300">
+          <li><a href="#page-appointment" onclick="navigateTo('appointment', event)" class="hover:text-white transition">จองคิว / นัดหมาย</a></li>
+          <li><a href="#page-contact" onclick="navigateTo('contact', event)" class="hover:text-white transition">ติดต่อเรา & แผนที่</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-bold text-sm text-lime-300 uppercase tracking-wider mb-4">ติดต่อเรา</h5>
+        <p class="text-slate-300 text-xs mb-2"><i class="fa-solid fa-phone text-lime-300 mr-2"></i> 065-096-6364</p>
+        <p class="text-slate-300 text-xs mb-4"><i class="fa-solid fa-envelope text-lime-300 mr-2"></i> nitaansilpdr@gmail.com</p>
+        <div class="flex space-x-3 text-lg">
+          <a href="https://www.tiktok.com/@nitaansilp?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-olive flex items-center justify-center transition"><i class="fa-brands fa-tiktok text-sm"></i></a>
+          <a href="https://www.facebook.com/nitaansilpdr?locale=th_TH" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-olive flex items-center justify-center transition"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+      <p>© 2026 นิทานศิลป์ (สุขสอน). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Modal เข้าสู่ระบบ / สมัครสมาชิก -->
+  <div id="authModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 md:p-8 shadow-2xl relative">
+      <button type="button" onclick="toggleAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-full bg-pastel-green text-olive flex items-center justify-center text-xl mx-auto mb-3">
+          <i class="fa-regular fa-user"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800" id="authTitle">เข้าสู่ระบบนิทานศิลป์</h3>
+        <p class="text-slate-500 text-xs mt-1">ยินดีต้อนรับสู่ชุมชนเพื่อพัฒนาการเด็ก</p>
+      </div>
+
+      <form onsubmit="handleAuth(event)" class="space-y-4">
+        <div id="nameField" class="hidden">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ - นามสกุล</label>
+          <input type="text" placeholder="ชื่อของคุณ" class="w-full rounded-xl border border-slate-200 p-3 text-sm focus:outline-olive bg-slate-50">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">อีเมล</label>
+          <input type="email" required id="authEmailInput" placeholder="example@email.com" class="w-full rounded-xl border border-slate-200 p-3 text-sm focus:outline-olive bg-slate-50">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">รหัสผ่าน</label>
+          <input type="password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-200 p-3 text-sm focus:outline-olive bg-slate-50">
+        </div>
+
+        <button type="submit" id="authSubmitBtn" class="w-full bg-olive hover:bg-olive-dark text-white py-3 rounded-xl font-medium shadow transition">
+          เข้าสู่ระบบ
+        </button>
+      </form>
+
+      <div class="mt-4 text-center text-xs text-slate-500">
+        <span id="authToggleText">ยังไม่มีบัญชีผู้ใช้?</span>
+        <button type="button" onclick="switchAuthMode()" class="text-olive font-semibold hover:underline ml-1" id="authToggleBtn">สมัครสมาชิก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- แจ้งเตือนแบบนุ่มนวลแทน alert() -->
+  <div id="statusToast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-xl border border-lime-400/40"></div>
+
+  <script>
+    let currentRating = 5;
+    const ratingTexts = {
+      1: 'ควรปรับปรุง (1 ดาว)',
+      2: 'พอใช้ (2 ดาว)',
+      3: 'ปานกลาง (3 ดาว)',
+      4: 'ดีมาก (4 ดาว)',
+      5: 'ยอดเยี่ยมที่สุด (5 ดาว)'
+    };
+
+    let reviewsData = JSON.parse(localStorage.getItem('nitaan_reviews')) || [];
+    let bookingsData = JSON.parse(localStorage.getItem('nitaan_bookings')) || [];
+    let inboxData = JSON.parse(localStorage.getItem('nitaan_inbox')) || [];
+    let cmsData = JSON.parse(localStorage.getItem('nitaan_cms')) || null;
+    const defaultTeacherCodes = [
+      { name: 'ครูเจี๊ยบ', role: 'ผู้ก่อตั้ง', code: '1234' },
+      { name: 'ครูหนิง', role: 'เด็กเล็ก', code: '1234' },
+      { name: 'ครูต่าย', role: 'อังกฤษ', code: '1234' },
+      { name: 'ครูมุก', role: 'ศิลปะ', code: '1234' }
+    ];
+    const defaultAdminCreds = {
+      username: 'admin',
+      password: ''
+    };
+    const defaultMasterCreds = {
+      code: 'MASTER70',
+      label: 'มาสเตอร์ระบบ'
+    };
+    let teacherCodesData = JSON.parse(localStorage.getItem('nitaan_teacher_codes')) || defaultTeacherCodes;
+    let adminCredsData = JSON.parse(localStorage.getItem('nitaan_admin_creds')) || defaultAdminCreds;
+    let masterCredsData = JSON.parse(localStorage.getItem('nitaan_master_creds')) || defaultMasterCreds;
+
+    function renderTeacherCodesEditor() {
+      const container = document.getElementById('cmsTeacherCodesList');
+      if (!container) return;
+      if (teacherCodesData.length === 0) {
+        container.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-400">ยังไม่มีรายชื่อคุณครู กรุณาเพิ่มคุณครูใหม่ด้านล่าง</td></tr>';
+        return;
+      }
+      container.innerHTML = teacherCodesData.map((t, idx) => `
+        <tr class="hover:bg-slate-50/70 transition">
+          <td class="py-2.5 px-4">
+            <input type="text" value="${t.name || ''}" placeholder="ชื่อคุณครู" oninput="teacherCodesData[${idx}].name = this.value" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50">
+          </td>
+          <td class="py-2.5 px-4">
+            <input type="text" value="${t.role || ''}" placeholder="ตำแหน่ง" oninput="teacherCodesData[${idx}].role = this.value" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-600 bg-slate-50">
+          </td>
+          <td class="py-2.5 px-4">
+            <input type="text" value="${t.code || ''}" placeholder="รหัสผ่าน" oninput="teacherCodesData[${idx}].code = this.value.trim()" class="w-28 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-mono font-bold text-olive bg-slate-50">
+          </td>
+          <td class="py-2.5 px-4 text-center">
+            <button type="button" onclick="removeTeacherCredentialRow(${idx})" class="text-rose-500 hover:text-rose-700 p-1.5 rounded-lg hover:bg-rose-50 transition" title="ลบคุณครู">
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function addTeacherCredentialRow() {
+      const nameInput = document.getElementById('newTeacherName');
+      const roleInput = document.getElementById('newTeacherRole');
+      const codeInput = document.getElementById('newTeacherCode');
+      const name = (nameInput?.value || '').trim();
+      const role = (roleInput?.value || '').trim() || 'คุณครู';
+      const code = (codeInput?.value || '').trim();
+
+      if (!name || !code) {
+        showToast('กรุณากรอกชื่อคุณครูและรหัสผ่านก่อนเพิ่ม');
+        return;
+      }
+
+      teacherCodesData.push({ name, role, code });
+      localStorage.setItem('nitaan_teacher_codes', JSON.stringify(teacherCodesData));
+      if (nameInput) nameInput.value = '';
+      if (roleInput) roleInput.value = '';
+      if (codeInput) codeInput.value = '';
+      renderTeacherCodesEditor();
+      showToast(`เพิ่มบัญชีคุณครู "${name}" เรียบร้อยแล้ว`);
+    }
+
+    function removeTeacherCredentialRow(idx) {
+      teacherCodesData.splice(idx, 1);
+      localStorage.setItem('nitaan_teacher_codes', JSON.stringify(teacherCodesData));
+      renderTeacherCodesEditor();
+      showToast('ลบรายชื่อคุณครูเรียบร้อยแล้ว');
+    }
+
+    function buildEmbedMapUrl(inputVal) {
+      const raw = (inputVal || '').trim();
+      if (!raw) {
+        return 'https://www.google.com/maps?q=%E0%B8%99%E0%B8%B4%E0%B8%97%E0%B8%B2%E0%B8%99%E0%B8%A8%E0%B8%B4%E0%B8%A5%E0%B8%9B%E0%B9%8C+at+%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B8%A3%E0%B8%B8%E0%B8%93&output=embed';
+      }
+      const iframeSrcMatch = raw.match(/src=["']([^"']+)["']/i);
+      const url = iframeSrcMatch ? iframeSrcMatch[1] : raw;
+      if (url.includes('/maps/embed') || url.includes('output=embed')) {
+        return url;
+      }
+      return `https://www.google.com/maps?q=${encodeURIComponent(url)}&output=embed`;
+    }
+
+    function applyCMSState() {
+      const aboutQuoteEl = document.getElementById('aboutStoryQuote');
+      const aboutImgEl = document.getElementById('aboutAtmosphereImg');
+      const phoneEl = document.getElementById('contactPhoneText');
+      const hoursEl = document.getElementById('contactHoursText');
+      const mapIframeEl = document.getElementById('contactMapIframe');
+      const mapLinkEl = document.getElementById('contactMapExternalLink');
+
+      const defaultState = {
+        aboutQuote: aboutQuoteEl ? aboutQuoteEl.textContent.trim() : '',
+        aboutImg: aboutImgEl ? aboutImgEl.getAttribute('src') : '',
+        srv1Title: document.getElementById('srvTitle1')?.textContent.trim() || '',
+        srv1Desc: document.getElementById('srvDesc1')?.textContent.trim() || '',
+        srv1Img: document.getElementById('srvImg1')?.getAttribute('src') || '',
+        srv2Title: document.getElementById('srvTitle2')?.textContent.trim() || '',
+        srv2Desc: document.getElementById('srvDesc2')?.textContent.trim() || '',
+        srv2Img: document.getElementById('srvImg2')?.getAttribute('src') || '',
+        srv3Title: document.getElementById('srvTitle3')?.textContent.trim() || '',
+        srv3Desc: document.getElementById('srvDesc3')?.textContent.trim() || '',
+        srv3Img: document.getElementById('srvImg3')?.getAttribute('src') || '',
+        contactPhone: phoneEl ? phoneEl.textContent.trim() : '065-096-6364',
+        contactHours: hoursEl ? hoursEl.textContent.trim() : '',
+        googleMapUrl: mapIframeEl ? mapIframeEl.getAttribute('src') : '',
+        term1Date: document.getElementById('cmsTerm1Date')?.value || '5 มกราคม – 9 เมษายน 2570',
+        term1Days: document.getElementById('cmsTerm1Days')?.value || '(เวลาเรียน 67 วัน)',
+        term2Date: document.getElementById('cmsTerm2Date')?.value || '10 พฤษภาคม – 20 สิงหาคม 2570',
+        term2Days: document.getElementById('cmsTerm2Days')?.value || '(เวลาเรียน 67 วัน)',
+        term3Date: document.getElementById('cmsTerm3Date')?.value || '1 กันยายน – 15 ธันวาคม 2570',
+        term3Days: document.getElementById('cmsTerm3Days')?.value || '(เวลาเรียน 72 วัน)'
+      };
+
+      // ยึดค่าปัจจุบันใน HTML เป็นหลัก เพื่อไม่ให้ข้อมูลเก่าใน localStorage ทับข้อความที่แก้ไขใหม่
+      const data = { ...defaultState };
+      cmsData = data;
+      localStorage.setItem('nitaan_cms', JSON.stringify(cmsData));
+
+      if (aboutQuoteEl && data.aboutQuote) aboutQuoteEl.textContent = data.aboutQuote;
+      if (aboutImgEl && data.aboutImg) aboutImgEl.src = data.aboutImg;
+
+      [1, 2, 3].forEach((n) => {
+        const tEl = document.getElementById(`srvTitle${n}`);
+        const dEl = document.getElementById(`srvDesc${n}`);
+        const iEl = document.getElementById(`srvImg${n}`);
+        if (tEl && data[`srv${n}Title`]) tEl.textContent = data[`srv${n}Title`];
+        if (dEl && data[`srv${n}Desc`]) dEl.textContent = data[`srv${n}Desc`];
+        if (iEl && data[`srv${n}Img`]) iEl.src = data[`srv${n}Img`];
+      });
+
+      if (phoneEl && data.contactPhone) phoneEl.textContent = data.contactPhone;
+      if (hoursEl && data.contactHours) hoursEl.textContent = data.contactHours;
+      if (mapIframeEl) mapIframeEl.src = buildEmbedMapUrl(data.googleMapUrl);
+      if (mapLinkEl) {
+        mapLinkEl.href = data.googleMapUrl && data.googleMapUrl.startsWith('http')
+          ? data.googleMapUrl
+          : `https://www.google.com/maps?q=${encodeURIComponent(data.contactPhone || 'นิทานศิลป์ at บ้านดรุณ')}`;
+      }
+
+      const termCards = document.querySelectorAll('#academic-calendar .lg\\:col-span-7 > div');
+      const terms = [
+        [data.term1Date, data.term1Days],
+        [data.term2Date, data.term2Days],
+        [data.term3Date, data.term3Days]
+      ];
+      terms.forEach(([dateText, daysText], idx) => {
+        const card = termCards[idx];
+        if (!card) return;
+        const h3 = card.querySelector('h3');
+        const spanDays = card.querySelector('span.text-slate-600');
+        if (h3 && dateText) h3.textContent = dateText;
+        if (spanDays && daysText) spanDays.textContent = daysText;
+      });
+
+      if (document.getElementById('cmsAboutQuote')) document.getElementById('cmsAboutQuote').value = data.aboutQuote;
+      if (document.getElementById('cmsAboutImg')) document.getElementById('cmsAboutImg').value = data.aboutImg;
+      if (document.getElementById('cmsSrvTitle1')) document.getElementById('cmsSrvTitle1').value = data.srv1Title;
+      if (document.getElementById('cmsSrvDesc1')) document.getElementById('cmsSrvDesc1').value = data.srv1Desc;
+      if (document.getElementById('cmsSrvImg1')) document.getElementById('cmsSrvImg1').value = data.srv1Img;
+      if (document.getElementById('cmsSrvTitle2')) document.getElementById('cmsSrvTitle2').value = data.srv2Title;
+      if (document.getElementById('cmsSrvDesc2')) document.getElementById('cmsSrvDesc2').value = data.srv2Desc;
+      if (document.getElementById('cmsSrvImg2')) document.getElementById('cmsSrvImg2').value = data.srv2Img;
+      if (document.getElementById('cmsSrvTitle3')) document.getElementById('cmsSrvTitle3').value = data.srv3Title;
+      if (document.getElementById('cmsSrvDesc3')) document.getElementById('cmsSrvDesc3').value = data.srv3Desc;
+      if (document.getElementById('cmsSrvImg3')) document.getElementById('cmsSrvImg3').value = data.srv3Img;
+      if (document.getElementById('cmsContactPhone')) document.getElementById('cmsContactPhone').value = data.contactPhone;
+      if (document.getElementById('cmsContactHours')) document.getElementById('cmsContactHours').value = data.contactHours;
+      if (document.getElementById('cmsGoogleMapUrl')) document.getElementById('cmsGoogleMapUrl').value = data.googleMapUrl;
+      if (document.getElementById('cmsTerm1Date')) document.getElementById('cmsTerm1Date').value = data.term1Date;
+      if (document.getElementById('cmsTerm1Days')) document.getElementById('cmsTerm1Days').value = data.term1Days;
+      if (document.getElementById('cmsTerm2Date')) document.getElementById('cmsTerm2Date').value = data.term2Date;
+      if (document.getElementById('cmsTerm2Days')) document.getElementById('cmsTerm2Days').value = data.term2Days;
+      if (document.getElementById('cmsTerm3Date')) document.getElementById('cmsTerm3Date').value = data.term3Date;
+      if (document.getElementById('cmsTerm3Days')) document.getElementById('cmsTerm3Days').value = data.term3Days;
+      if (document.getElementById('cmsAdminUsername')) document.getElementById('cmsAdminUsername').value = adminCredsData.username || '';
+      if (document.getElementById('cmsAdminPassword')) document.getElementById('cmsAdminPassword').value = adminCredsData.password || '';
+      if (document.getElementById('cmsMasterCode')) document.getElementById('cmsMasterCode').value = masterCredsData.code || '';
+      if (document.getElementById('cmsMasterLabel')) document.getElementById('cmsMasterLabel').value = masterCredsData.label || '';
+      renderTeacherCodesEditor();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('statusToast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function navigateTo(pageKey, event) {
+      if (event) event.preventDefault();
+      document.querySelectorAll('.page-view').forEach((view) => view.classList.add('hidden'));
+      const target = document.getElementById(`page-${pageKey}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('header nav a').forEach((link) => {
+        link.classList.remove('text-olive', 'font-bold', 'border-b-2', 'border-olive', 'pb-0.5');
+      });
+      const activeNav = document.getElementById(`nav-${pageKey}`);
+      if (activeNav) {
+        activeNav.classList.add('text-olive', 'font-bold', 'border-b-2', 'border-olive', 'pb-0.5');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAdminPortal() {
+      navigateTo('admin');
+      renderAdminData();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('adminUserInput').value.trim();
+      const teacherCode = document.getElementById('adminTeacherCodeInput').value.trim();
+      const pass = document.getElementById('adminPassInput').value.trim();
+
+      const masterInput = teacherCode || pass;
+      const isMasterCodeLogin = Boolean(
+        masterCredsData.code &&
+        masterInput &&
+        masterInput === masterCredsData.code &&
+        (!user || user === masterCredsData.code || user === masterCredsData.label || user.toLowerCase() === 'master')
+      );
+
+      const matchedTeacher = teacherCode
+        ? teacherCodesData.find(
+            (t) => t.code && t.code === teacherCode && (!user || !t.name || t.name.includes(user) || user === t.code)
+          )
+        : null;
+      const isMasterAdmin = Boolean(
+        adminCredsData.username &&
+        adminCredsData.password &&
+        user === adminCredsData.username &&
+        pass === adminCredsData.password
+      );
+
+      if (isMasterCodeLogin || matchedTeacher || isMasterAdmin) {
+        const actorName = isMasterCodeLogin
+          ? `${masterCredsData.label || 'มาสเตอร์ระบบ'} (${masterCredsData.code})`
+          : matchedTeacher
+            ? `${matchedTeacher.name} (${matchedTeacher.code})`
+            : adminCredsData.username;
+        localStorage.setItem('nitaan_admin_logged', 'true');
+        localStorage.setItem('nitaan_admin_actor', actorName);
+        document.getElementById('adminLoginBox').classList.add('hidden');
+        document.getElementById('adminPanelBox').classList.remove('hidden');
+        document.getElementById('adminUserInput').value = '';
+        document.getElementById('adminTeacherCodeInput').value = '';
+        document.getElementById('adminPassInput').value = '';
+        switchAdminTab('teachers');
+        renderAdminData();
+        showToast(`เข้าสู่ระบบในนาม ${actorName}`);
+      } else {
+        showToast('กรุณากรอกรหัสประจำตัวครู รหัสมาสเตอร์ หรือตั้งค่ารหัสผ่านแอดมินหลักในระบบก่อน');
+      }
+    }
+
+    function handleAdminLogout() {
+      localStorage.removeItem('nitaan_admin_logged');
+      localStorage.removeItem('nitaan_admin_actor');
+      document.getElementById('adminPanelBox').classList.add('hidden');
+      document.getElementById('adminLoginBox').classList.remove('hidden');
+      showToast('ออกจากระบบแอดมินแล้ว');
+    }
+
+    function switchAdminTab(tab) {
+      const tabs = ['bookings', 'inbox', 'home', 'services', 'about', 'contact', 'teachers'];
+      tabs.forEach((t) => {
+        const el = document.getElementById(`adminTab-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tab);
+
+        const btn = document.getElementById(`adminMenu-${t}`);
+        if (btn) {
+          if (t === tab) {
+            btn.className = 'admin-menu-btn w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-xs font-bold bg-pastel-dark text-amber-300 shadow-sm transition text-left';
+          } else {
+            btn.className = 'admin-menu-btn w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-pastel-cream transition text-left';
+          }
+        }
+      });
+    }
+
+    function renderAdminData() {
+      bookingsData = JSON.parse(localStorage.getItem('nitaan_bookings')) || [];
+      inboxData = JSON.parse(localStorage.getItem('nitaan_inbox')) || [];
+      const actor = localStorage.getItem('nitaan_admin_actor') || 'ผู้ดูแลระบบ';
+      const actorEl = document.getElementById('adminActiveActorLabel');
+      if (actorEl) actorEl.textContent = actor;
+
+      const bookingCountEl = document.getElementById('adminBookingCount');
+      const inboxCountEl = document.getElementById('adminInboxCount');
+      if (bookingCountEl) bookingCountEl.textContent = bookingsData.length;
+      if (inboxCountEl) inboxCountEl.textContent = inboxData.length;
+
+      const bList = document.getElementById('adminBookingsList');
+      if (bList) {
+        bList.innerHTML = bookingsData.length === 0
+          ? '<p class="text-slate-400 text-center py-4">ยังไม่มีคิวนัดหมายผู้ปกครอง</p>'
+          : bookingsData.map((b, idx) => `
+            <div class="p-3 rounded-xl bg-slate-50 border flex flex-wrap items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <p class="font-bold text-slate-800">[${b.ref}] ${b.parent} (${b.phone}) — น้อง ${b.child}</p>
+                <p class="text-slate-600">${b.service} • ${b.datetime}</p>
+              </div>
+              <button type="button" onclick="deleteBookingItem(${idx})" class="text-rose-600 font-bold hover:underline">ลบ</button>
+            </div>
+          `).join('');
+      }
+
+      const iList = document.getElementById('adminInboxList');
+      if (iList) {
+        iList.innerHTML = inboxData.length === 0
+          ? '<p class="text-slate-400 text-center py-4">ยังไม่มีข้อความติดต่อ</p>'
+          : inboxData.map((m, idx) => `
+            <div class="p-3 rounded-xl bg-slate-50 border space-y-1">
+              <div class="flex justify-between font-bold text-slate-800">
+                <span>${m.name} (${m.phone}) - ${m.topic}</span>
+                <button type="button" onclick="deleteInboxItem(${idx})" class="text-rose-600 hover:underline">ลบ</button>
+              </div>
+              <p class="text-slate-600">${m.message}</p>
+            </div>
+          `).join('');
+      }
+    }
+
+    function deleteBookingItem(idx) {
+      bookingsData.splice(idx, 1);
+      localStorage.setItem('nitaan_bookings', JSON.stringify(bookingsData));
+      renderAdminData();
+    }
+
+    function deleteInboxItem(idx) {
+      inboxData.splice(idx, 1);
+      localStorage.setItem('nitaan_inbox', JSON.stringify(inboxData));
+      renderAdminData();
+    }
+
+    function exportBookingsCSV() {
+      if (bookingsData.length === 0) {
+        showToast('ยังไม่มีข้อมูลจองคิวให้ส่งออก');
+        return;
+      }
+      let csv = '\uFEFFรหัสจอง,ผู้ปกครอง,เบอร์โทร,น้อง,โปรแกรม,วันเวลา\n';
+      bookingsData.forEach((b) => {
+        csv += `"${b.ref}","${b.parent}","${b.phone}","${b.child}","${b.service}","${b.datetime}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bookings-nitaansilp.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function saveAdminCMS() {
+      cmsData = {
+        aboutQuote: document.getElementById('cmsAboutQuote').value.trim(),
+        aboutImg: document.getElementById('cmsAboutImg').value.trim(),
+        srv1Title: document.getElementById('cmsSrvTitle1').value.trim(),
+        srv1Desc: document.getElementById('cmsSrvDesc1').value.trim(),
+        srv1Img: document.getElementById('cmsSrvImg1').value.trim(),
+        srv2Title: document.getElementById('cmsSrvTitle2').value.trim(),
+        srv2Desc: document.getElementById('cmsSrvDesc2').value.trim(),
+        srv2Img: document.getElementById('cmsSrvImg2').value.trim(),
+        srv3Title: document.getElementById('cmsSrvTitle3').value.trim(),
+        srv3Desc: document.getElementById('cmsSrvDesc3').value.trim(),
+        srv3Img: document.getElementById('cmsSrvImg3').value.trim(),
+        contactPhone: document.getElementById('cmsContactPhone').value.trim(),
+        contactHours: document.getElementById('cmsContactHours').value.trim(),
+        googleMapUrl: document.getElementById('cmsGoogleMapUrl').value.trim(),
+        term1Date: document.getElementById('cmsTerm1Date').value.trim(),
+        term1Days: document.getElementById('cmsTerm1Days').value.trim(),
+        term2Date: document.getElementById('cmsTerm2Date').value.trim(),
+        term2Days: document.getElementById('cmsTerm2Days').value.trim(),
+        term3Date: document.getElementById('cmsTerm3Date').value.trim(),
+        term3Days: document.getElementById('cmsTerm3Days').value.trim()
+      };
+      const nextAdminUser = (document.getElementById('cmsAdminUsername')?.value || '').trim();
+      const nextAdminPass = (document.getElementById('cmsAdminPassword')?.value || '').trim();
+      if (nextAdminUser || nextAdminPass) {
+        adminCredsData = {
+          username: nextAdminUser || adminCredsData.username || 'admin',
+          password: nextAdminPass
+        };
+        localStorage.setItem('nitaan_admin_creds', JSON.stringify(adminCredsData));
+      }
+      const nextMasterCode = (document.getElementById('cmsMasterCode')?.value || '').trim();
+      const nextMasterLabel = (document.getElementById('cmsMasterLabel')?.value || '').trim();
+      if (nextMasterCode || nextMasterLabel) {
+        masterCredsData = {
+          code: nextMasterCode || masterCredsData.code || 'MASTER70',
+          label: nextMasterLabel || masterCredsData.label || 'มาสเตอร์ระบบ'
+        };
+        localStorage.setItem('nitaan_master_creds', JSON.stringify(masterCredsData));
+      }
+      teacherCodesData = teacherCodesData.filter((t) => (t.name || '').trim() || (t.code || '').trim());
+      localStorage.setItem('nitaan_teacher_codes', JSON.stringify(teacherCodesData));
+      localStorage.setItem('nitaan_cms', JSON.stringify(cmsData));
+      applyCMSState();
+      showToast('บันทึกข้อความ รูปภาพ ปฏิทินการศึกษา และรหัสเรียบร้อยแล้ว');
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const ref = 'ND-' + Math.floor(1000 + Math.random() * 9000);
+      const parent = document.getElementById('parentName').value.trim();
+      const phone = document.getElementById('parentPhone').value.trim();
+      const childName = document.getElementById('bookingChildName').value.trim();
+      const childAge = document.getElementById('bookingChildAge').value.trim();
+      const service = document.getElementById('selectedService').value;
+      const date = document.getElementById('bookingDate').value;
+      const slot = document.getElementById('bookingTimeSlot').value;
+
+      bookingsData.unshift({
+        ref,
+        parent,
+        phone,
+        child: `${childName} (${childAge})`,
+        service,
+        datetime: `${date} | ${slot}`
+      });
+      localStorage.setItem('nitaan_bookings', JSON.stringify(bookingsData));
+
+      document.getElementById('resBookingRef').textContent = ref;
+      document.getElementById('resParentName').textContent = parent;
+      document.getElementById('resChildName').textContent = `${childName} (${childAge})`;
+      document.getElementById('resService').textContent = service;
+      document.getElementById('resDateTime').textContent = `${date} (${slot})`;
+      document.getElementById('bookingConfirmationCard').classList.remove('hidden');
+      e.target.reset();
+      showToast(`จองคิวสำเร็จ รหัส ${ref}`);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      inboxData.unshift({
+        name: document.getElementById('contactName').value.trim(),
+        phone: document.getElementById('contactPhone').value.trim(),
+        email: document.getElementById('contactEmail').value.trim(),
+        topic: document.getElementById('contactTopic').value,
+        message: document.getElementById('contactMessage').value.trim()
+      });
+      localStorage.setItem('nitaan_inbox', JSON.stringify(inboxData));
+      document.getElementById('contactSuccessMsg').classList.remove('hidden');
+      e.target.reset();
+      showToast('ส่งข้อความถึงศูนย์เรียบร้อยแล้ว');
+    }
+
+    function handleAssessment(e) {
+      e.preventDefault();
+      const name = document.getElementById('childName').value.trim() || 'น้อง';
+      const age = document.getElementById('childAge').value;
+      const checked = Array.from(document.querySelectorAll('input[name="concerns"]:checked')).map((el) => el.value);
+      if (checked.length === 0) {
+        showToast('กรุณาเลือกข้อสังเกตอย่างน้อย 1 ข้อ');
+        return;
+      }
+
+      const labels = {
+        focus: 'ด้านสมาธิ: แนะนำกิจกรรมศิลปะต่อเนื่องและงดหน้าจอก่อนนอน',
+        speech: 'ด้านภาษา: แนะนำการเล่านิทานแบบโต้ตอบและเปิดโอกาสให้เล่าเรื่อง',
+        emotion: 'ด้านอารมณ์: แนะนำนิทานสะท้อนความรู้สึกและมุมสงบผ่อนคลาย',
+        social: 'ด้านสังคม: แนะนำกิจกรรมศิลปะกลุ่มย่อย 2-3 คน',
+        motor: 'ด้านกล้ามเนื้อมัดเล็ก: แนะนำงานปั้น ฉีก ปะ และร้อยลูกปัด',
+        normal: 'การส่งเสริมต่อยอด: พัฒนาการสมวัย แนะนำต่อยอดความคิดสร้างสรรค์จากธรรมชาติ'
+      };
+
+      document.getElementById('resultTitle').textContent = `ผลการวิเคราะห์เบื้องต้นของ: ${name}`;
+      document.getElementById('resultSubtitle').textContent = `ช่วงอายุ ${age} ปี`;
+      document.getElementById('resultContent').innerHTML = `<ul class="list-disc pl-5 space-y-1.5">${checked.map((k) => `<li>${labels[k] || ''}</li>`).join('')}</ul>`;
+      document.getElementById('assessmentResult').classList.remove('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyCMSState();
+      renderReviews();
+      if (localStorage.getItem('nitaan_admin_logged') === 'true') {
+        document.getElementById('adminLoginBox').classList.add('hidden');
+        document.getElementById('adminPanelBox').classList.remove('hidden');
+        switchAdminTab('teachers');
+        renderAdminData();
+      }
+    });
+
+    function setRating(rating) {
+      currentRating = rating;
+      document.getElementById('selectedRating').value = rating;
+      document.getElementById('ratingLabel').textContent = ratingTexts[rating];
+
+      const stars = document.querySelectorAll('#starRatingContainer i');
+      stars.forEach((star, index) => {
+        if (index < rating) {
+          star.classList.remove('text-slate-200');
+          star.classList.add('text-amber-400');
+        } else {
+          star.classList.remove('text-amber-400');
+          star.classList.add('text-slate-200');
+        }
+      });
+    }
+
+    function handleFeedbackSubmit(e) {
+      e.preventDefault();
+
+      const parent = document.getElementById('fbParent').value;
+      const child = document.getElementById('fbChild').value || 'น้อง';
+      const service = document.getElementById('fbService').value;
+      const message = document.getElementById('fbMessage').value;
+      const rating = parseInt(document.getElementById('selectedRating').value, 10);
+
+      const newReview = {
+        id: Date.now(),
+        parent,
+        child,
+        service,
+        message,
+        rating,
+        date: new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })
+      };
+
+      reviewsData.unshift(newReview);
+      localStorage.setItem('nitaan_reviews', JSON.stringify(reviewsData));
+      renderReviews();
+
+      const toast = document.getElementById('fbSuccessToast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4000);
+
+      document.getElementById('feedbackForm').reset();
+      setRating(5);
+      document.getElementById('reviewsDisplayList').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderReviews() {
+      const list = document.getElementById('reviewsDisplayList');
+      const badge = document.getElementById('reviewCountBadge');
+      const noNotice = document.getElementById('noReviewsNotice');
+
+      if (!list) return;
+
+      badge.textContent = `${reviewsData.length} ความคิดเห็น`;
+
+      if (reviewsData.length === 0) {
+        if (noNotice) noNotice.classList.remove('hidden');
+        return;
+      }
+
+      if (noNotice) noNotice.classList.add('hidden');
+
+      list.innerHTML = reviewsData.map((item) => `
+        <div class="bg-pastel-cream rounded-2xl p-5 border border-lime-100 shadow-sm transition hover:shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center space-x-2">
+              <div class="w-9 h-9 rounded-full bg-olive text-white flex items-center justify-center font-bold text-xs">
+                ${item.parent.charAt(0)}
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">${item.parent}</h4>
+                <span class="text-[11px] text-slate-500">${item.child}</span>
+              </div>
+            </div>
+            <div class="flex items-center space-x-1 text-amber-400 text-xs">
+              ${'<i class="fa-solid fa-star"></i>'.repeat(item.rating)}
+              ${'<i class="fa-regular fa-star text-slate-300"></i>'.repeat(5 - item.rating)}
+            </div>
+          </div>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-3 italic">
+            "${item.message}"
+          </p>
+          <div class="flex items-center justify-between pt-2 border-t border-lime-200/60 text-[10px] text-slate-400">
+            <span class="bg-white text-olive px-2 py-0.5 rounded-full border border-lime-100">${item.service}</span>
+            <span><i class="fa-regular fa-clock mr-1"></i>${item.date}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let isRegisterMode = false;
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function toggleAuthModal() {
+      document.getElementById('authModal').classList.toggle('hidden');
+    }
+
+    function switchAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      const title = document.getElementById('authTitle');
+      const nameField = document.getElementById('nameField');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const toggleText = document.getElementById('authToggleText');
+      const toggleBtn = document.getElementById('authToggleBtn');
+
+      if (isRegisterMode) {
+        title.textContent = 'สมัครสมาชิกใหม่';
+        nameField.classList.remove('hidden');
+        submitBtn.textContent = 'ลงทะเบียน';
+        toggleText.textContent = 'มีบัญชีอยู่แล้ว?';
+        toggleBtn.textContent = 'เข้าสู่ระบบ';
+      } else {
+        title.textContent = 'เข้าสู่ระบบนิทานศิลป์';
+        nameField.classList.add('hidden');
+        submitBtn.textContent = 'เข้าสู่ระบบ';
+        toggleText.textContent = 'ยังไม่มีบัญชีผู้ใช้?';
+        toggleBtn.textContent = 'สมัครสมาชิก';
+      }
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmailInput').value;
+      const username = email.split('@')[0];
+      document.getElementById('userBtnText').textContent = username;
+      toggleAuthModal();
+      showToast(`ยินดีต้อนรับคุณ ${username} เข้าสู่ระบบ!`);
+    }
+  </script>
+</body>
+</html>
